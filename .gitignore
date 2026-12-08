@@ -1,37 +1,17 @@
-HELP.md
+﻿*.class
 target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+.DS_Store
+docs/official-archives/BT_official_archive.zip
+docs/official-archives/BT_archive_2007_2026/
+docs/official-archives/BT_ebc_legacy/
+docs/official-archives/BT_answer_keys/
+docs/official-archives/BT_supplementary_keys/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-# BioQuest generated files
 data/attempts/
-data/performance/performance.json
+data/performance/
+data/progress/
+data/study-plan/
+data/questions/pyq/
+older backup/
+*.zip
+docs/official-archives/

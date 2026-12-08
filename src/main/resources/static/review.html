@@ -3,46 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioQuest - Review Engine</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/review.css">
+    <title>BioQuest — GATE Scorecard &amp; Review</title>
+    <link rel="stylesheet" href="css/gate.css">
 </head>
 <body>
-    <header>
-        <h1 id="headerTitle">BioQuest - Review Mode</h1>
-        <p>Analyze your mistakes. This is where learning happens.</p>
-    </header>
-    
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="history.html">History</a></li>
-            <li><a href="performance.html">Performance</a></li>
-            <li><a href="ai.html">AI</a></li>
-        </ul>
-    </nav>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — GATE Scorecard &amp; Solution Review</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
 
-    <main class="container">
-        <section class="card summary-card">
-            <h2>Test Summary</h2>
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-val" id="totalMarks">0</div>
-                    <div class="stat-label">Total Marks</div>
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">GATE<br>2027</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>Graduate Aptitude Test in Engineering 2027 — Scorecard</h1>
+                <p id="scorecardModule">BioQuest Preparatory Engine</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <section class="scorecard-box">
+            <div class="scorecard-title">GATE-Style Performance Scorecard</div>
+            <div class="scorecard-body">
+                <div class="candidate-meta-grid" style="margin-bottom: 16px;">
+                    <label>Candidate Name</label>
+                    <div id="scName">--</div>
+                    <label>Roll / Examinee No.</label>
+                    <div id="scRoll">--</div>
+                    <label>Time Used</label>
+                    <div id="scTime">--</div>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-val" id="totalAttempted">0</div>
-                    <div class="stat-label">Attempted</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-val" id="totalCorrect">0</div>
-                    <div class="stat-label">Correct</div>
-                </div>
+
+                <table class="gate-table" id="sectionScoreTable">
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Total Qs</th>
+                            <th>Attempted</th>
+                            <th>Correct</th>
+                            <th>Incorrect</th>
+                            <th>Max Marks</th>
+                            <th>Marks Obtained</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sectionScoreBody"></tbody>
+                </table>
+                <div id="telemetrySummary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px;"></div>
+                <div id="marksLeakPanel" style="margin-top:16px;"></div>
+                <div id="topperSplitPanel" style="margin-top:16px;"></div>
             </div>
         </section>
 
-        <section id="reviewContainer">
-            <!-- Review items injected here -->
+        <section>
+            <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="gate-btn" onclick="filterReview('all')">All Questions</button>
+                    <button class="gate-btn gate-btn-grey" onclick="filterReview('correct')">Correct</button>
+                    <button class="gate-btn gate-btn-grey" onclick="filterReview('incorrect')">Incorrect</button>
+                    <button class="gate-btn gate-btn-grey" onclick="filterReview('unattempted')">Unattempted</button>
+                </div>
+                <button class="gate-btn gate-btn-grey" onclick="window.print()">Print Scorecard</button>
+            </div>
+            <div id="reviewContainer"></div>
         </section>
     </main>
 

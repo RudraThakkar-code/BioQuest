@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuest — Adaptive Analytics &amp; Mistake Lifecycle</title>
+    <link rel="stylesheet" href="css/gate.css">
+</head>
+<body>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — Performance Diagnostics &amp; Mistake Lifecycle</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html"><strong>Analytics &amp; Mistakes</strong></a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="review.html">Last Scorecard</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
+
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">GATE<br>2027</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>Concept Mastery, Weak Topics &amp; Mistake Notebook</h1>
+                <p>Tracks ACTIVE -> REVIEW -> MASTERED lifecycle &amp; weak conceptual areas</p>
+            </div>
+        </div>
+        <div>
+            <a class="gate-btn" style="text-decoration:none;" href="exam.html?blueprint=mistake-drill">Drill Active Mistakes</a>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <div class="portal-grid" id="analyticsSummary"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px;">
+            <section class="scorecard-box" style="margin-top:0;">
+                <div class="scorecard-title">Score &amp; Accuracy Trend</div>
+                <div class="scorecard-body" id="scoreTrendBox">No mock attempts recorded yet.</div>
+            </section>
+            <section class="scorecard-box" style="margin-top:0;">
+                <div class="scorecard-title">Confidence Calibration &amp; Speed Quadrant</div>
+                <div class="scorecard-body" id="calibrationSpeedBox">Loading telemetry...</div>
+            </section>
+        </div>
+
+        <section class="scorecard-box" style="margin-top:20px;">
+            <div class="scorecard-title">Section Readiness &amp; Weakest Practiced Topics</div>
+            <div class="scorecard-body" id="weakTopicsContainer">Loading analytics...</div>
+        </section>
+
+        <section class="scorecard-box" style="margin-top:20px;">
+            <div class="scorecard-title">Mistake Root-Cause Breakdown &amp; Cumulative Marks Leak</div>
+            <div class="scorecard-body" id="rootCauseSummaryBox">Loading root-cause telemetry...</div>
+        </section>
+
+        <section class="scorecard-box">
+            <div class="scorecard-title">Mistake Notebook (ACTIVE &rarr; REVIEW &rarr; MASTERED)</div>
+            <div class="scorecard-body">
+                <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <button class="gate-btn" onclick="loadMistakes('')">All</button>
+                        <button class="gate-btn gate-btn-red" onclick="loadMistakes('ACTIVE')">Active</button>
+                        <button class="gate-btn gate-btn-grey" onclick="loadMistakes('REVIEW')">In Review (1x right)</button>
+                        <button class="gate-btn gate-btn-grey" onclick="loadMistakes('MASTERED')">Mastered (&ge;2x right)</button>
+                        <select id="rcFilterSelect" onchange="loadMistakes(currentMistakeStatus)" style="padding:5px 8px;border:1px solid #cbd5e1;font-size:12px;">
+                            <option value="">All Root Causes</option>
+                            <option value="CONCEPT_GAP">CONCEPT_GAP</option>
+                            <option value="FORMULA_FORGOT">FORMULA_FORGOT</option>
+                            <option value="UNIT_SIGN_TRAP">UNIT_SIGN_TRAP</option>
+                            <option value="SILLY_CALC_ERROR">SILLY_CALC_ERROR</option>
+                            <option value="GUESS_TRAP">GUESS_TRAP</option>
+                            <option value="TIME_PRESSURE">TIME_PRESSURE</option>
+                        </select>
+                    </div>
+                    <a class="gate-btn gate-btn-grey" style="text-decoration:none;font-size:12px;" href="/api/mistakes/export.csv" download="bioquest-gate-bt-mistakes.csv">Download Anki / CSV Mistakes</a>
+                </div>
+                <div id="mistakesContainer">Loading mistake notebook...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAnalytics();
+            loadMistakes('');
+        });
+
+        async function loadAnalytics() {
+            const res = await fetch('/api/analytics');
+            const a = await res.json();
+            const ms = a.mistakeSummary || {};
+            document.getElementById('analyticsSummary').innerHTML = `
+                <div class="portal-card"><h3>Unique Questions Solved</h3><div class="portal-metric">${a.uniqueQuestionsAttempted} / ${a.totalBankQuestions}</div></div>
+                <div class="portal-card"><h3>Average Topic Mastery</h3><div class="portal-metric">${a.averageMastery}%</div></div>
+                <div class="portal-card"><h3>Weak / Strong Topics</h3><div class="portal-metric">${a.weakTopicsCount} Weak / ${a.strongTopicsCount} Strong</div></div>
+                <div class="portal-card"><h3>Mistake Pipeline</h3><div class="portal-metric">${ms.ACTIVE || 0} / ${ms.REVIEW || 0} / ${ms.MASTERED || 0}</div><small>Active / Review / Mastered</small></div>
+            `;
+
+            const secEntries = Object.entries(a.sectionReadiness || {});
+            let html = '<h4>Section Readiness Breakdown</h4>';
+            if (!secEntries.length) {
+                html += '<p>No section mastery recorded yet. Complete a mock test or topic drill to generate section diagnostics.</p>';
+            } else {
+                html += '<table class="gate-table" style="margin-bottom:16px;"><thead><tr><th>GATE 2027 Section</th><th>Mastery %</th></tr></thead><tbody>';
+                secEntries.forEach(([sec, val]) => {
+                    html += `<tr><td><strong>${sec}</strong></td><td>${val}%<div class="mastery-bar-wrap"><div class="mastery-bar-fill" style="width:${val}%"></div></div></td></tr>`;
+                });
+                html += '</tbody></table>';
+            }
+
+            const weak = a.weakTopics || [];
+            if (weak.length) {
+                html += '<h4>Lowest Mastery Topics (Priority Remediation)</h4><table class="gate-table"><thead><tr><th>Topic</th><th>Subject</th><th>Mastery</th><th>Accuracy</th><th>Action</th></tr></thead><tbody>';
+                weak.forEach(w => {
+                    html += `<tr><td>${w.topic}</td><td>${w.subject}</td><td><strong>${w.mastery}%</strong></td><td>${w.accuracy}%</td><td><a class="gate-btn" style="padding:3px 8px;font-size:11px;text-decoration:none;" href="exam.html?blueprint=custom&topicId=${encodeURIComponent(w.syllabusTopicId)}&topicName=${encodeURIComponent(w.topic)}&count=15">Drill</a></td></tr>`;
+                });
+                html += '</tbody></table>';
+            }
+            document.getElementById('weakTopicsContainer').innerHTML = html;
+
+            const cal = a.calibrationSummary || {};
+            const sq = a.speedQuadrant || {};
+            document.getElementById('calibrationSpeedBox').innerHTML = `
+                <p style="margin-top:0;font-size:13px;"><strong>Illusion of Competence:</strong> <span style="color:#b45309;font-weight:bold;">${cal.illusionOfCompetencePercent || 0}%</span> of Confident answers were wrong (${cal.confidentWrong || 0} confident misses, ${cal.confidentCorrect || 0} confident hits).</p>
+                <table class="gate-table" style="font-size:12px;">
+                    <thead><tr><th>Speed Quadrant</th><th>Correct</th><th>Incorrect</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Fast (&le; expected time)</strong></td><td style="color:#2b7a2b;font-weight:bold;">${sq.fastCorrect || 0}</td><td style="color:#c9302c;font-weight:bold;">${sq.fastWrong || 0} (Careless)</td></tr>
+                        <tr><td><strong>Slow (&gt; expected time)</strong></td><td>${sq.slowCorrect || 0}</td><td>${sq.slowWrong || 0} (Conceptual)</td></tr>
+                    </tbody>
+                </table>
+            `;
+
+            const trend = a.scoreTrend || [];
+            const tBox = document.getElementById('scoreTrendBox');
+            if (!trend.length) {
+                tBox.innerHTML = '<p style="font-size:13px;color:#555;">Complete at least one mock test to plot your normalized score and accuracy progression.</p>';
+            } else {
+                const w = 420, h = 150, pad = 25;
+                const ptsAcc = trend.map((pt, i) => {
+                    const x = trend.length === 1 ? w / 2 : pad + (i * (w - 2 * pad)) / (trend.length - 1);
+                    const y = h - pad - ((Math.min(100, Math.max(0, Number(pt.accuracy || 0))) / 100) * (h - 2 * pad));
+                    return `${x.toFixed(1)},${y.toFixed(1)}`;
+                });
+                const ptsNorm = trend.map((pt, i) => {
+                    const x = trend.length === 1 ? w / 2 : pad + (i * (w - 2 * pad)) / (trend.length - 1);
+                    const y = h - pad - ((Math.min(100, Math.max(0, Number(pt.normalizedPercent || 0))) / 100) * (h - 2 * pad));
+                    return `${x.toFixed(1)},${y.toFixed(1)}`;
+                });
+                tBox.innerHTML = `
+                    <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-height:170px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;">
+                        <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#94a3b8"/>
+                        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#94a3b8"/>
+                        <polyline points="${ptsAcc.join(' ')}" fill="none" stroke="#1b6cb5" stroke-width="2.5"/>
+                        <polyline points="${ptsNorm.join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4,3"/>
+                        ${trend.map((pt, i) => {
+                            const x = trend.length === 1 ? w / 2 : pad + (i * (w - 2 * pad)) / (trend.length - 1);
+                            const y = h - pad - ((Math.min(100, Math.max(0, Number(pt.accuracy || 0))) / 100) * (h - 2 * pad));
+                            return `<circle cx="${x}" cy="${y}" r="3.5" fill="#1b6cb5"/>`;
+                        }).join('')}
+                    </svg>
+                    <div style="font-size:11px;color:#555;margin-top:6px;"><span style="color:#1b6cb5;font-weight:bold;">Blue Solid:</span> Accuracy % | <span style="color:#16a34a;font-weight:bold;">Green Dashed:</span> Score % (${trend.length} sessions)</div>
+                `;
+            }
+            const rcb = a.rootCauseBreakdown || {};
+            const cml = a.cumulativeMarksLeak || {};
+            const rcEntries = Object.entries(rcb);
+            document.getElementById('rootCauseSummaryBox').innerHTML = `
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px;">
+                    ${rcEntries.map(([k, v]) => `
+                        <div style="border:1px solid #cbd5e1;border-radius:4px;padding:8px 10px;background:#fff;cursor:pointer;" onclick="document.getElementById('rcFilterSelect').value='${k}';loadMistakes(currentMistakeStatus);">
+                            <div style="font-size:11px;color:#64748b;font-weight:700;">${k}</div>
+                            <div style="font-size:18px;font-weight:700;color:#1b6cb5;">${v}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="font-size:12.5px;color:#7f1d1d;background:#fef2f2;padding:8px 10px;border-left:4px solid #dc2626;border-radius:4px;">
+                    <strong>Cumulative Negative Marking Leak:</strong> -${Number(cml.totalNegativeMarksLost || 0).toFixed(2)} M across attempts
+                    (from Guesses: -${Number(cml.totalGuessNegativeLost || 0).toFixed(2)} M | Avg Leak/Test: -${Number(cml.avgNegativeLostPerAttempt || 0).toFixed(2)} M)
+                </div>
+            `;
+        }
+
+        let currentMistakeStatus = '';
+        const RC_LIST = ['CONCEPT_GAP','FORMULA_FORGOT','UNIT_SIGN_TRAP','SILLY_CALC_ERROR','GUESS_TRAP','TIME_PRESSURE'];
+
+        async function loadMistakes(status) {
+            currentMistakeStatus = status;
+            const rcFilter = document.getElementById('rcFilterSelect') ? document.getElementById('rcFilterSelect').value : '';
+            const res = await fetch(`/api/mistakes?status=${encodeURIComponent(status)}&rootCause=${encodeURIComponent(rcFilter)}`);
+            const list = await res.json();
+            const c = document.getElementById('mistakesContainer');
+            if (!list.length) {
+                c.innerHTML = '<p>No mistakes in this category yet.</p>';
+                return;
+            }
+            c.innerHTML = list.map((m, idx) => {
+                const rc = m.rootCause || m.mistakeCategory || 'CONCEPT_GAP';
+                const noteEsc = String(m.rootCauseNote || '').replace(/"/g, '&quot;');
+                return `
+                <div class="review-item ${m.status === 'MASTERED' ? 'correct' : 'incorrect'}">
+                    <div class="review-meta">
+                        <span><strong>${m.questionCode || 'Q#' + m.questionId}</strong> • ${m.subject || ''} -> ${m.topic || ''}</span>
+                        <span><span class="badge badge-${m.status}">${m.status}</span> • Root Cause: <strong>${rc}</strong> • Streak: ${m.timesCorrected || 0}/2</span>
+                    </div>
+                    <div style="white-space:pre-wrap;margin-bottom:6px;">${m.questionText || ''}</div>
+                    ${m.imageUrl ? `<div style="margin:6px 0;"><img src="${m.imageUrl.startsWith('/') ? m.imageUrl : '/' + m.imageUrl}" alt="Diagram" style="max-width:100%;max-height:220px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;padding:4px;"></div>` : ''}
+                    <div style="font-size:12px;">Your Last Wrong Answer: <code>${JSON.stringify(m.yourAnswer)}</code> | Correct: <code>${JSON.stringify(m.correctAnswer)}</code></div>
+                    ${m.explanation ? `<div class="review-explanation">${m.explanation}</div>` : ''}
+                    <div style="margin-top:8px;padding:7px 9px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;">
+                        <strong>Root Cause:</strong>
+                        <select id="nb-rc-${idx}" style="padding:3px 6px;border:1px solid #cbd5e1;">
+                            ${RC_LIST.map(o => `<option value="${o}" ${o === rc ? 'selected' : ''}>${o}</option>`).join('')}
+                        </select>
+                        <input type="text" id="nb-note-${idx}" value="${noteEsc}" placeholder="Fix rule / takeaway..." style="padding:3px 7px;border:1px solid #cbd5e1;flex:1;min-width:190px;">
+                        <button class="gate-btn" style="padding:3px 9px;font-size:11px;" onclick="tagMistake(${m.questionId}, ${idx})">Save Root Cause</button>
+                        ${m.status !== 'MASTERED' ? `<button class="gate-btn gate-btn-grey" style="padding:3px 9px;font-size:11px;" onclick="resolveMistake(${m.questionId})">Mark Mastered</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        async function tagMistake(id, idx) {
+            const rc = document.getElementById(`nb-rc-${idx}`).value;
+            const note = document.getElementById(`nb-note-${idx}`).value;
+            await fetch(`/api/mistakes/${id}/tag`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ rootCause: rc, note })
+            });
+            loadMistakes(currentMistakeStatus);
+            loadAnalytics();
+        }
+
+        async function resolveMistake(id) {
+            await fetch(`/api/mistakes/${id}/resolve`, { method: 'POST' });
+            loadMistakes(currentMistakeStatus);
+            loadAnalytics();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuest — Adaptive Study Planner &amp; Formula Library</title>
+    <link rel="stylesheet" href="css/gate.css">
+</head>
+<body>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — Daily Study Recommender, Spaced Repetition &amp; Formula Vault</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html"><strong>Planner &amp; Formulas</strong></a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="review.html">Last Scorecard</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
+
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">STUDY<br>PLAN</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>What Should I Study Next? &amp; GATE 2027 Formula Vault</h1>
+                <p>Spaced Repetition Schedule (Day 1 &rarr; 2 &rarr; 7 &rarr; 21 &rarr; 45) + Verified Equations</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <section class="scorecard-box">
+            <div class="scorecard-title" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>Personalized Daily Study Recommendations</span>
+                <a href="predictor.html" class="gate-btn" style="padding:3px 10px;font-size:11px;text-decoration:none;">AI 2027 Predictor &amp; Question Lab &raquo;</a>
+            </div>
+            <div class="scorecard-body" id="plannerBox">Loading recommendations...</div>
+        </section>
+
+        <section class="scorecard-box">
+            <div class="scorecard-title">Active Recall Flashcards (<span id="fcCounter">0 / 0</span>)</div>
+            <div class="scorecard-body">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+                    <select id="fcSection" onchange="loadFlashcards()" style="padding:6px 8px;border:1px solid #bbb;">
+                        <option value="">All GATE BT 2027 Sections</option>
+                        <option value="General Aptitude">General Aptitude</option>
+                        <option value="Engineering Mathematics">Sec 1: Engineering Mathematics</option>
+                        <option value="General Biology">Sec 2: General Biology</option>
+                        <option value="Genetics, Cellular and Molecular Biology">Sec 3: Genetics, Cell &amp; MolBio</option>
+                        <option value="Fundamentals of Biological Engineering">Sec 4: Biological Engineering</option>
+                        <option value="Plant, Animal and Microbial Biotechnology">Sec 5: Plant, Animal &amp; Microbial</option>
+                        <option value="Recombinant DNA Technology and Other Tools in Biotechnology">Sec 6: RDT &amp; Tools</option>
+                    </select>
+                    <button type="button" class="gate-btn gate-btn-grey" onclick="prevFlashcard()">&laquo; Prev</button>
+                    <button type="button" class="gate-btn" onclick="flipFlashcard()">Flip Card (Answer &amp; Formulas)</button>
+                    <button type="button" class="gate-btn gate-btn-grey" onclick="nextFlashcard()">Next &raquo;</button>
+                </div>
+                <div id="fcCard" onclick="flipFlashcard()" style="cursor:pointer;min-height:130px;padding:16px;border:2px solid #1b6cb5;border-radius:6px;background:#f8fafc;">
+                    Loading active recall flashcards...
+                </div>
+            </div>
+        </section>
+
+        <section class="scorecard-box">
+            <div class="scorecard-title">GATE 2027 Visual Quick-Revision Sheets &amp; Core Diagrams</div>
+            <div class="scorecard-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;">
+                <div style="border:1px solid #cbd5e1;border-radius:6px;padding:10px;background:#fff;">
+                    <h4 style="margin:0 0 6px;">Lineweaver-Burk Inhibition Patterns</h4>
+                    <img src="/assets/images/diagrams/core_enzyme_inhibition.svg" alt="Lineweaver-Burk Diagnostics" style="width:100%;height:auto;">
+                </div>
+                <div style="border:1px solid #cbd5e1;border-radius:6px;padding:10px;background:#fff;">
+                    <h4 style="margin:0 0 6px;">Immobilized Catalyst: Thiele Modulus vs Effectiveness</h4>
+                    <img src="/assets/images/diagrams/core_thiele_effectiveness.svg" alt="Thiele Effectiveness Plot" style="width:100%;height:auto;">
+                </div>
+            </div>
+        </section>
+
+        <section class="scorecard-box">
+            <div class="scorecard-title">GATE 2027 vs 2026 Key Syllabus Shifts</div>
+            <div class="scorecard-body" id="shiftsBox">Loading syllabus intelligence...</div>
+        </section>
+
+        <section class="scorecard-box">
+            <div class="scorecard-title">High-Yield Formula &amp; Equation Revision Library (<span id="formulaCountBadge">0</span>)</div>
+            <div class="scorecard-body">
+                <input type="text" id="formulaSearch" placeholder="Filter formulas (e.g., Monod, Thiele, Bayes, LMTD, Beer)..." oninput="renderFormulas()" style="width:100%;padding:7px 10px;border:1px solid #bbb;margin-bottom:12px;">
+                <div id="formulasBox">Loading formula vault...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let allFormulas = [];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const [pRes, rRes] = await Promise.all([fetch('/api/planner'), fetch('/api/resources')]);
+            const planner = await pRes.json();
+            const resources = await rRes.json();
+
+            const recs = planner.topStudyRecommendations || [];
+            document.getElementById('plannerBox').innerHTML = `
+                <p><strong>Today:</strong> ${planner.today} | <strong>Due for Spaced Repetition Today:</strong> ${planner.dueTodayCount} topics</p>
+                <table class="gate-table">
+                    <thead><tr><th>Priority Topic</th><th>Subject</th><th>2027 Tag</th><th>Mastery</th><th>Why Study Next</th><th>Action</th></tr></thead>
+                    <tbody>
+                        ${recs.map(r => `
+                            <tr>
+                                <td><strong>${r.topic}</strong><br><code style="font-size:11px;">${r.syllabusTopicId}</code></td>
+                                <td>${r.subject}</td>
+                                <td><span class="badge badge-${r.syllabusStatus}">${r.syllabusStatus}</span></td>
+                                <td>${r.mastery}%</td>
+                                <td style="font-size:12px;">${r.reason}</td>
+                                <td><a class="gate-btn" style="padding:3px 9px;font-size:11px;text-decoration:none;" href="exam.html?blueprint=custom&topicId=${encodeURIComponent(r.syllabusTopicId)}&topicName=${encodeURIComponent(r.topic)}&count=15">Study Drill</a></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+
+            document.getElementById('shiftsBox').innerHTML = (resources.gate2027Shifts || []).map(s => `
+                <div class="review-explanation" style="margin-bottom:8px;">
+                    <strong>${s.title}:</strong> ${s.detail}
+                </div>
+            `).join('');
+
+            allFormulas = resources.formulas || [];
+            document.getElementById('formulaCountBadge').textContent = allFormulas.length;
+            renderFormulas();
+            loadFlashcards();
+        });
+
+        let flashcards = [];
+        let fcIndex = 0;
+        let fcFlipped = false;
+
+        async function loadFlashcards() {
+            const sec = document.getElementById('fcSection') ? document.getElementById('fcSection').value : '';
+            const res = await fetch(`/api/flashcards${sec ? '?section=' + encodeURIComponent(sec) : ''}`);
+            flashcards = await res.json();
+            fcIndex = 0;
+            fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function flipFlashcard() {
+            fcFlipped = !fcFlipped;
+            renderFlashcard();
+        }
+        function nextFlashcard() {
+            if (!flashcards.length) return;
+            fcIndex = (fcIndex + 1) % flashcards.length;
+            fcFlipped = false;
+            renderFlashcard();
+        }
+        function prevFlashcard() {
+            if (!flashcards.length) return;
+            fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+            fcFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const counter = document.getElementById('fcCounter');
+            const card = document.getElementById('fcCard');
+            if (!flashcards.length) {
+                if (counter) counter.textContent = '0 / 0';
+                if (card) card.innerHTML = 'No flashcards found for this section.';
+                return;
+            }
+            const c = flashcards[fcIndex];
+            counter.textContent = `${fcIndex + 1} / ${flashcards.length}`;
+            const fHtml = (c.formulas && c.formulas.length)
+                ? `<div style="margin-top:8px;">${c.formulas.map(f => `<span class="formula-chip">${f}</span>`).join('')}</div>` : '';
+            if (!fcFlipped) {
+                card.style.background = '#f8fafc';
+                card.innerHTML = `
+                    <div style="font-size:11px;color:#475569;margin-bottom:6px;"><strong>${c.questionCode}</strong> • ${c.subject} -> ${c.topic} <span class="badge badge-${c.syllabusStatus}">${c.syllabusStatus}</span></div>
+                    <div style="font-size:15px;font-weight:600;white-space:pre-wrap;color:#0f172a;">${c.front}</div>
+                    <div style="font-size:11px;color:#1b6cb5;margin-top:10px;">Click card or press Flip Card to reveal answer &amp; formulas</div>
+                `;
+            } else {
+                card.style.background = '#f0fdf4';
+                card.innerHTML = `
+                    <div style="font-size:11px;color:#15803d;font-weight:bold;margin-bottom:6px;">SOLUTION &amp; ACTIVE RECALL CHECK (${c.questionCode})</div>
+                    <div style="font-size:14px;white-space:pre-wrap;color:#0f172a;">${c.back}</div>
+                    ${fHtml}
+                `;
+            }
+        }
+
+        function renderFormulas() {
+            const q = document.getElementById('formulaSearch').value.toLowerCase().trim();
+            const list = allFormulas.filter(f =>
+                !q || f.formula.toLowerCase().includes(q) || f.subject.toLowerCase().includes(q) || f.topic.toLowerCase().includes(q)
+            );
+            document.getElementById('formulasBox').innerHTML = `
+                <table class="gate-table">
+                    <thead><tr><th>Formula / Equation</th><th>Subject</th><th>Topic</th><th>Source</th></tr></thead>
+                    <tbody>
+                        ${list.map(f => `
+                            <tr>
+                                <td><span class="formula-chip">${f.formula}</span></td>
+                                <td>${f.subject}</td>
+                                <td>${f.topic}</td>
+                                <td><code>${f.sourceCode}</code></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>`;
+        }
+    </script>
+</body>
+</html>

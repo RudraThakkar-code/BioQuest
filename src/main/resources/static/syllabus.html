@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuest — GATE 2027 Syllabus Explorer &amp; Mastery Tracker</title>
+    <link rel="stylesheet" href="css/gate.css">
+</head>
+<body>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — Official GATE 2027 Curriculum Architecture</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html"><strong>Syllabus</strong></a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="review.html">Last Scorecard</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
+
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">GATE<br>2027</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>GATE Biotechnology (BT) 2027 Curriculum Tracker</h1>
+                <p>Verified against gate2027.iitm.ac.in vs GATE 2026 IIT Guwahati comparison</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <div class="filter-grid">
+            <div>
+                <label style="font-size:12px;font-weight:bold;">Section</label>
+                <select id="secFilter" onchange="renderSyllabus()">
+                    <option value="">All GATE BT 2027 Sections</option>
+                    <option value="GA">GA: General Aptitude</option>
+                    <option value="S1">Sec 1: Engineering Mathematics</option>
+                    <option value="S2">Sec 2: General Biology</option>
+                    <option value="S3">Sec 3: Genetics, Cell &amp; MolBio</option>
+                    <option value="S4">Sec 4: Biological Engineering</option>
+                    <option value="S5">Sec 5: Plant, Animal &amp; Microbial Biotech</option>
+                    <option value="S6">Sec 6: RDT &amp; Other Tools</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:12px;font-weight:bold;">Syllabus Status Tag</label>
+                <select id="statusFilter" onchange="renderSyllabus()">
+                    <option value="">All Topics (2027 + Archived)</option>
+                    <option value="NEWLY_ADDED">Newly Added in 2027</option>
+                    <option value="EXPANDED">Expanded in 2027</option>
+                    <option value="RETAINED">Retained</option>
+                    <option value="REMOVED_ARCHIVED">Removed in 2027 (Archived Legacy)</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:12px;font-weight:bold;">Search Topic / Subtopic</label>
+                <input type="text" id="sylSearch" placeholder="e.g., Bayesian, Quorum, Thiele..." oninput="renderSyllabus()">
+            </div>
+        </div>
+
+        <div id="syllabusContainer"><p>Loading official GATE BT 2027 curriculum...</p></div>
+    </main>
+
+    <script>
+        let syllabusData = null;
+
+        document.addEventListener('DOMContentLoaded', loadSyllabus);
+
+        function escHtml(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        async function loadSyllabus() {
+            const container = document.getElementById('syllabusContainer');
+            try {
+                const res = await fetch('/api/syllabus');
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+                syllabusData = data;
+                renderSyllabus();
+            } catch (err) {
+                container.innerHTML = `<div class="instructions-box" style="border-color:#c9302c;background:#fff5f5;color:#991b1b;">
+                    <strong>Unable to load Syllabus Explorer:</strong> ${escHtml(err.message)}. Make sure the latest BioQuestServer is running on port 8080 (run <code>start-bioquest.bat</code>).
+                </div>`;
+            }
+        }
+
+        function renderSyllabus() {
+            const container = document.getElementById('syllabusContainer');
+            if (!syllabusData) return;
+
+            const secFilter = document.getElementById('secFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const search = document.getElementById('sylSearch').value.toLowerCase().trim();
+
+            let html = '';
+            (syllabusData.sections || []).forEach(sec => {
+                if (secFilter && sec.code !== secFilter) return;
+                let secHtml = '';
+                (sec.subjects || []).forEach(subj => {
+                    let rows = '';
+                    (subj.chapters || []).forEach(chap => {
+                        (chap.topics || []).forEach(top => {
+                            if (statusFilter && top.status !== statusFilter) return;
+                            const haystack = `${top.id} ${top.name} ${chap.name} ${(top.subtopics || []).join(' ')}`.toLowerCase();
+                            if (search && !haystack.includes(search)) return;
+
+                            const mastery = top.progress ? Number(top.progress.mastery || 0) : null;
+                            const masteryHtml = mastery !== null
+                                ? `<strong>${mastery}%</strong><div class="mastery-bar-wrap"><div class="mastery-bar-fill" style="width:${mastery}%"></div></div>`
+                                : '<span style="color:#777;">Not tested yet</span>';
+
+                            rows += `
+                                <tr>
+                                    <td><code>${top.id}</code></td>
+                                    <td>
+                                        <strong>${top.name}</strong><br>
+                                        <span style="font-size:11px;color:#555;">${(top.subtopics || []).join(' • ')}</span>
+                                    </td>
+                                    <td><span class="badge badge-${top.status}">${top.status.replace('_', ' ')}</span></td>
+                                    <td>${top.pyqCount || 0} PYQ + ${top.originalCount || 0} Orig = <strong>${top.questionCount || 0}</strong></td>
+                                    <td>${masteryHtml}</td>
+                                    <td>
+                                        <a class="gate-btn" style="padding:4px 8px;font-size:11px;text-decoration:none;display:inline-block;"
+                                           href="exam.html?blueprint=custom&topicId=${encodeURIComponent(top.id)}&topicName=${encodeURIComponent(top.name)}&count=15&includeArchived=${top.status === 'REMOVED_ARCHIVED'}">Practice</a>
+                                    </td>
+                                </tr>`;
+                        });
+                    });
+                    if (rows) {
+                        secHtml += `
+                            <h3 style="margin:12px 0 6px;color:#14538d;font-size:14px;">${subj.name} (<code>${subj.id}</code>)</h3>
+                            <table class="gate-table" style="margin-bottom:12px;">
+                                <thead>
+                                    <tr>
+                                        <th style="width:115px;">Topic ID</th>
+                                        <th>Topic &amp; Subtopics</th>
+                                        <th style="width:130px;">2027 Status</th>
+                                        <th style="width:145px;">Bank Coverage</th>
+                                        <th style="width:110px;">Mastery</th>
+                                        <th style="width:85px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${rows}</tbody>
+                            </table>`;
+                    }
+                });
+
+                if (secHtml) {
+                    html += `
+                        <div class="scorecard-box">
+                            <div class="scorecard-title">${sec.code === 'GA' ? 'GA' : sec.code} — ${sec.name} <span class="badge badge-${sec.syllabusStatus}" style="float:right;">${sec.syllabusStatus}</span></div>
+                            <div class="scorecard-body">${secHtml}</div>
+                        </div>`;
+                }
+            });
+
+            container.innerHTML = html || '<p>No syllabus topics matched your filters.</p>';
+        }
+    </script>
+</body>
+</html>

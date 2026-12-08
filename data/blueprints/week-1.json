@@ -1,8 +1,7 @@
 {
-  "name": "Week 1 Test",
+  "name": "Genetic Engineering Practice",
   "duration": 30,
   "subjects": {
-    "Genetic Engineering": 4,
-    "Mathematics": 2
+    "Genetic Engineering": 15
   }
 }

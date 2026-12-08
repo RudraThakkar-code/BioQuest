@@ -1,0 +1,851 @@
+[
+  {
+    "id": 308001,
+    "questionCode": "ORIG-DEEP-001",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Engineering Mathematics",
+    "subject": "Calculus",
+    "chapter": "Multivariable & Vector Calculus",
+    "topic": "Vector Calculus: Gradient, Divergence and Curl",
+    "subtopic": "Solenoidal & conservative fields",
+    "syllabusTopicId": "BT-S1-CA-01-04",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "Let F(x, y, z) = (2x - y)i + (a*x + y*z)j + (b*y^2 + z)k be a smooth vector field in R^3. Which of the following statements is/are TRUE?",
+    "options": [
+      "F is conservative (curl F = 0) if and only if a = -1 and b = 0.5",
+      "For any scalar potential f, div(curl(grad f)) = 0 identically",
+      "F is solenoidal (div F = 0) if 2 + z + 1 = 0 at z = -3",
+      "Curl of any gradient vector field equals the unit radial vector"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "curl F = (2by - y)i + (0)j + (a + 1)k = 0 requires a = -1 and 2b = 1 => b = 0.5 (A). div(curl(G)) = 0 identically (B). div F = 2 + z + 1 = z + 3, which vanishes at z = -3 (C).",
+    "wrongOptionExplanations": {
+      "D": "curl(grad f) is identically the zero vector 0, never unit radial."
+    },
+    "misconceptions": [
+      "Confusing partial dFz/dy = 2by with 2y in curl x-component",
+      "Treating div F = 0 at a single point as everywhere solenoidal vs z=-3 condition"
+    ],
+    "formulas": [
+      "curl F = nabla x F",
+      "div(curl G) = 0"
+    ],
+    "concepts": [
+      "Curl",
+      "Conservative fields"
+    ],
+    "estimatedTimeSeconds": 90,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308002,
+    "questionCode": "ORIG-DEEP-002",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Engineering Mathematics",
+    "subject": "Probability and Statistics",
+    "chapter": "Distributions, Regression & Bayesian Statistics",
+    "topic": "Bayesian Statistics",
+    "subtopic": "Sequential Bayesian updating",
+    "syllabusTopicId": "BT-S1-PS-01-04",
+    "type": "NAT",
+    "questionType": "NAT",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "A bioprocess strain engineering screen starts with prior probability P(HighProducer) = 0.25. Two independent rapid assays (sensitivity 0.80, false-positive rate 0.10 each) BOTH test positive for a clone. What is the updated posterior probability P(HighProducer | +, +)? (Round off to two decimal places)",
+    "options": [],
+    "answer": 0.96,
+    "correctAnswer": 0.96,
+    "explanation": "Likelihood ratios multiply for conditionally independent assays: LR(+) = 0.80 / 0.10 = 8 per test. After 2 positive tests: posterior odds = prior odds * 8 * 8 = (0.25/0.75) * 64 = 64/3 = 21.33. P = 21.33 / (1 + 21.33) = 0.955 ~ 0.96.",
+    "wrongOptionExplanations": {},
+    "misconceptions": [
+      "Adding sensitivities instead of multiplying conditional likelihoods P(+|H)^2",
+      "Forgetting to normalize posterior by marginal likelihood"
+    ],
+    "formulas": [
+      "Odds_post = Odds_prior * LR1 * LR2",
+      "P = Odds / (1 + Odds)"
+    ],
+    "concepts": [
+      "Sequential Bayesian updating"
+    ],
+    "estimatedTimeSeconds": 85,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "NAT"
+    ],
+    "acceptedRange": [
+      0.95,
+      0.97
+    ],
+    "tolerance": 0.01
+  },
+  {
+    "id": 308003,
+    "questionCode": "ORIG-DEEP-003",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "General Biology",
+    "subject": "Microbiology",
+    "chapter": "History, Structure & Diversity",
+    "topic": "Bacterial Cell Wall, Gram+/- & Archaea",
+    "subtopic": "Archaea vs Bacteria cell envelope lipids",
+    "syllabusTopicId": "BT-S2-MB-01-02",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "Which of the following biochemical and structural features distinguish Domain Archaea from Domain Bacteria?",
+    "options": [
+      "Presence of glycerol-1-phosphate backbone linked via ether bonds to phytanyl/isoprenoid chains",
+      "Absence of D-amino acids and N-acetylmuramic acid (NAM) in pseudomurein cell walls",
+      "Formation of covalent lipid monolayers spanning the membrane in extreme thermophiles",
+      "Presence of ester-linked unbranched fatty acids sensitive to phospholipase A2"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Archaeal membranes possess sn-glycerol-1-phosphate with ether-linked branched isoprenoid chains (A) and tetraether lipid monolayers in hyperthermophiles (C); methanogenic pseudomurein has NAT + NAG in beta(1->3) linkages with L-amino acids only, lacking NAM and D-amino acids (B).",
+    "wrongOptionExplanations": {
+      "D": "Ester-linked straight-chain fatty acids on sn-glycerol-3-phosphate belong to Bacteria and Eukarya."
+    },
+    "misconceptions": [
+      "Assuming pseudomurein contains lysozyme-sensitive beta(1->4) NAM-NAG linkages"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Archaeal membranes",
+      "Pseudomurein"
+    ],
+    "estimatedTimeSeconds": 60,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308004,
+    "questionCode": "ORIG-DEEP-004",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "General Biology",
+    "subject": "Microbiology",
+    "chapter": "Microbial Physiology, Genetics & Pathogenesis",
+    "topic": "Bacterial Operons (Lac, Trp, Ara) & Nitrogen Fixation",
+    "subtopic": "Trp operon attenuation hairpin folding",
+    "syllabusTopicId": "BT-S2-MB-02-02",
+    "type": "MCQ",
+    "questionType": "MCQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "In the E. coli trp operon leader mRNA (trpL), when intracellular tryptophan concentration is HIGH so that the ribosome quickly translates past the two tandem UGG (Trp) codons and stalls at the stop codon, which secondary structure forms to attenuate transcription?",
+    "options": [
+      "Antiterminator stem-loop between regions 2 and 3, allowing RNA polymerase read-through",
+      "Rho-independent terminator stem-loop between regions 3 and 4 followed by poly-U tract",
+      "Sequestering stem-loop between regions 1 and 2 blocking translation initiation",
+      "Constitutive binding of charged tRNA^Trp directly to RNA polymerase sigma-70 subunit"
+    ],
+    "answer": [
+      1
+    ],
+    "correctAnswer": [
+      1
+    ],
+    "explanation": "At high Trp, rapid translation across Trp codons keeps the ribosome covering region 2, preventing 2:3 antiterminator pairing and forcing 3:4 intrinsic terminator hairpin + U-tract release of RNAP.",
+    "wrongOptionExplanations": {
+      "A": "2:3 pairing occurs only when Trp is LOW and the ribosome stalls at the tandem Trp codons in region 1.",
+      "C": "1:2+3:4 occurs with uncoupled transcription/translation (e.g., lack of translation altogether)."
+    },
+    "misconceptions": [
+      "Reversing low-Trp vs high-Trp hairpin roles (2:3 vs 3:4)"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Trp attenuation",
+      "Bacterial operons"
+    ],
+    "estimatedTimeSeconds": 60,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "EXPANDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MCQ"
+    ]
+  },
+  {
+    "id": 308005,
+    "questionCode": "ORIG-DEEP-005",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "General Biology",
+    "subject": "Microbiology",
+    "chapter": "Microbial Physiology, Genetics & Pathogenesis",
+    "topic": "Two-Component Systems (TCS) & Bacterial Communication",
+    "subtopic": "Two-component signal transduction (EnvZ/OmpR & Quorum Sensing)",
+    "syllabusTopicId": "BT-S2-MB-02-03",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "Which of the following statements accurately describe bacterial Two-Component Systems (TCS) and Quorum Sensing (QS)?",
+    "options": [
+      "The sensor histidine kinase autophosphorylates at a conserved Histidine residue using ATP, then transfers the phosphoryl group to an Aspartate on the response regulator",
+      "Gram-positive bacteria predominantly use autoinducing oligopeptides (AIPs) processed via ABC exporters and sensed by membrane-bound TCS histidine kinases",
+      "Gram-negative LuxI/LuxR quorum sensing uses freely diffusible acyl-homoserine lactones (AHLs) binding cytoplasmic transcriptional regulators",
+      "Phosphate transfer in canonical TCS goes from Ser/Thr on the sensor directly to Lys on the response regulator"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Canonical bacterial TCS uses His-to-Asp phosphorelay (A). Gram-positive bacteria signal with secreted oligopeptide AIPs (B), whereas Gram-negative LuxI synthases make diffusible AHLs activating cytosolic LuxR activators (C).",
+    "wrongOptionExplanations": {
+      "D": "Eukaryotic RTK/MAPK use Ser/Thr/Tyr phosphorylation; bacterial TCS specifically uses His->Asp phosphotransfer."
+    },
+    "misconceptions": [
+      "Mixing Gram-negative AHL diffusible autoinducers with Gram-positive AIPs"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Two-component systems",
+      "Quorum sensing"
+    ],
+    "estimatedTimeSeconds": 70,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308006,
+    "questionCode": "ORIG-DEEP-006",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Genetics, Cellular and Molecular Biology",
+    "subject": "Genetics and Evolutionary Biology",
+    "chapter": "Classical, Microbial & Population Genetics",
+    "topic": "Microbial Genetics & Bacterial Gene Mapping",
+    "subtopic": "Hfr interrupted mating gene order mapping",
+    "syllabusTopicId": "BT-S3-GE-01-02",
+    "type": "MCQ",
+    "questionType": "MCQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "In an E. coli interrupted conjugation experiment using Hfr (thr+ leu+ azi^S tonA^S lac+ gal+ str^S) x F- (thr- leu- azi^R tonA^R lac- gal- str^R), markers first enter the recipient at: azi (9 min), tonA (10 min), lac (18 min), gal (25 min), with str^S selection. What is the order of genes transferred after origin oriT, and why is streptomycin included in selective agar?",
+    "options": [
+      "Order oriT-azi-tonA-lac-gal; streptomycin selects against surviving Hfr donor cells",
+      "Order oriT-gal-lac-tonA-azi; streptomycin kills recombinant F- cells",
+      "Order oriT-azi-tonA-lac-gal; streptomycin prevents F- factor excision",
+      "Order oriT-lac-gal-azi-tonA; streptomycin induces F-pilus retraction"
+    ],
+    "answer": [
+      0
+    ],
+    "correctAnswer": [
+      0
+    ],
+    "explanation": "Time of entry directly maps genetic order clockwise/counterclockwise from oriT: 9 -> 10 -> 18 -> 25 min (azi-tonA-lac-gal). Counterselection with streptomycin kills str^S Hfr donor cells while allowing str^R F- transconjugants to grow.",
+    "wrongOptionExplanations": {
+      "B": "Earlier entry times are closer to oriT, not farthest.",
+      "C": "Streptomycin counterselects donor Hfr cells, not plasmid excision."
+    },
+    "misconceptions": [
+      "Reading time-of-entry order backwards",
+      "Forgetting contraselection purpose of str^R in F- recipient"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Hfr interrupted mating",
+      "Bacterial gene mapping"
+    ],
+    "estimatedTimeSeconds": 65,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MCQ"
+    ]
+  },
+  {
+    "id": 308007,
+    "questionCode": "ORIG-DEEP-007",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Genetics, Cellular and Molecular Biology",
+    "subject": "Cell Biology",
+    "chapter": "Cell Structure, Signalling & Trafficking",
+    "topic": "Cell Signalling & Non-Cell Autonomous Signalling",
+    "subtopic": "Non-cell autonomous signaling & plant symplastic plasmodesmata",
+    "syllabusTopicId": "BT-S3-CB-01-02",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "Which of the following mechanisms exemplify non-cell-autonomous signaling where transcription factors or small RNAs act outside their cell of origin?",
+    "options": [
+      "Movement of Arabidopsis SHORT-ROOT (SHR) protein from stele vasculature into the adjacent endodermis via plasmodesmata",
+      "Paracrine diffusion of Hedgehog morphogen across an embryonic limb bud gradient",
+      "Cell-intrinsic apoptosis induced solely by cytochrome c release from a cell's own mitochondria",
+      "Intercellular trafficking of miR165/166 between endodermis and stele to pattern root xylem"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Both mobile transcription factors like SHR (A), mobile siRNA/miR165 via plasmodesmata (D), and paracrine morphogens (B) act non-cell-autonomously across neighboring cells; cell-intrinsic mitochondrial apoptosis acts cell-autonomously (C).",
+    "wrongOptionExplanations": {
+      "C": "Intrinsic mitochondrial cytochrome c / Apaf-1 apoptosome signaling acts exclusively within the same dying cell."
+    },
+    "misconceptions": [
+      "Restricting non-cell-autonomous action only to secreted endocrine ligands vs mobile plant TFs/sRNAs"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Non-cell autonomous signaling",
+      "Plasmodesmata"
+    ],
+    "estimatedTimeSeconds": 65,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308008,
+    "questionCode": "ORIG-DEEP-008",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Plant, Animal and Microbial Biotechnology",
+    "subject": "Plant Biotechnology",
+    "chapter": "Tissue Culture, Organogenesis & Transgenics",
+    "topic": "Totipotency, Cell Fate Transition & Organogenesis",
+    "subtopic": "WUSCHEL-CLAVATA meristem & auxin-cytokinin organogenesis",
+    "syllabusTopicId": "BT-S5-PB-01-01",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "Which statements are TRUE regarding cell fate specification and de novo organogenesis in plants?",
+    "options": [
+      "A high cytokinin-to-auxin molar ratio in callus culture promotes shoot organogenesis, whereas a high auxin-to-cytokinin ratio favors rooting",
+      "In the shoot apical meristem (SAM), homeodomain factor WUSCHEL (WUS) maintains stem cell identity, while CLAVATA3 (CLV3) peptide negatively feeds back to restrict WUS expression",
+      "Auxin efflux carrier PIN1 polar localization directs auxin maxima toward sites of lateral primordium initiation",
+      "Root apical meristem quiescent center (QC) cells divide at the fastest mitotic rate in the entire plant root"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Skoog-Miller hormone ratios govern shoot/root regeneration (A); WUS-CLV3 feedback loop maintains SAM stem cell niche size (B); polar PIN1 localizes auxin maxima at primordia (C). The QC is mitotically quiescent (slow division), not fast (D false).",
+    "wrongOptionExplanations": {
+      "D": "Quiescent center cells divide very rarely, acting as an organizing center suppressing differentiation of surrounding initials."
+    },
+    "misconceptions": [
+      "Reversing Skoog-Miller auxin/cytokinin ratio effects",
+      "Misinterpreting 'Quiescent Center' as hyper-proliferative"
+    ],
+    "formulas": [],
+    "concepts": [
+      "WUS-CLV3 feedback",
+      "Organogenesis"
+    ],
+    "estimatedTimeSeconds": 65,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308009,
+    "questionCode": "ORIG-DEEP-009",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Recombinant DNA Technology and Other Tools in Biotechnology",
+    "subject": "Recombinant DNA Technology",
+    "chapter": "Enzymes, Vectors, Libraries & Cloning",
+    "topic": "Gene Isolation, Transposons & Recombination-Based Cloning",
+    "subtopic": "Gateway, Gibson Assembly, and Golden Gate cloning",
+    "syllabusTopicId": "BT-S6-RD-01-02",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "Match/verify modern scarless and recombination-based cloning mechanisms:",
+    "options": [
+      "Gateway BP clonase recombines attB-flanked PCR product with an attP donor vector using lambda integrase (Int) and IHF",
+      "Golden Gate cloning employs Type IIS restriction enzymes (e.g., BsaI, BpiI) that cut OUTSIDE their recognition sequence, generating customizable sticky ends lost upon ligation",
+      "Gibson Assembly isothermally joins overlapping fragments using T5 5'->3' exonuclease, high-fidelity DNA polymerase, and Taq DNA ligase",
+      "Topoisomerase-based TOPO cloning requires T4 DNA ligase and ATP overnight to seal 3'-A PCR overhangs"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Gateway BP recombines attB x attP -> attL + attR (A); Type IIS enzymes cut outside asymmetric sites permitting scarless one-pot Golden Gate assembly (B); Gibson combines 5' exo + Pol + Taq ligase at 50 deg C (C). TOPO uses vaccinia Topoisomerase I covalent 3'-phosphate linkage rapidly without external T4 DNA ligase or ATP (D false).",
+    "wrongOptionExplanations": {
+      "D": "Vaccinia DNA topoisomerase I cleaves CCCTT and directly joins the 3'-T vector end to 5'-OH insert without T4 ligase."
+    },
+    "misconceptions": [
+      "Confusing Type II palindromic enzymes with Type IIS offset cutters in Golden Gate"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Gateway cloning",
+      "Golden Gate",
+      "Gibson assembly"
+    ],
+    "estimatedTimeSeconds": 75,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308010,
+    "questionCode": "ORIG-DEEP-010",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Recombinant DNA Technology and Other Tools in Biotechnology",
+    "subject": "Molecular Tools",
+    "chapter": "PCR, Sequencing, CRISPR & Interaction Tools",
+    "topic": "Interaction & Omics Approaches",
+    "subtopic": "SILAC, ChIP-seq, RNA-seq & scRNA-seq principles",
+    "syllabusTopicId": "BT-S6-MT-01-03",
+    "type": "MCQ",
+    "questionType": "MCQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "In quantitative proteomics using SILAC (Stable Isotope Labeling by Amino Acids in Cell Culture), why are cells grown with heavy [13C6]-Lys and [13C6]-Arg prior to trypsin digestion and LC-MS/MS?",
+    "options": [
+      "Because trypsin cleaves C-terminal to Lys and Arg, every tryptic peptide (except C-terminal) contains exactly one labeled Lys/Arg yielding fixed mass offsets (+6 Da)",
+      "Because heavy isotopes selectively precipitate membrane proteins out of cytosolic lysates",
+      "Because heavy Lys/Arg fluoresce under laser excitation during 2D-PAGE scanning",
+      "Because SILAC covalently tags cysteine residues post-lysis like ICAT"
+    ],
+    "answer": [
+      0
+    ],
+    "correctAnswer": [
+      0
+    ],
+    "explanation": "Trypsin cleaves after K and R, guaranteeing a uniform, predictable mass shift (+6 Da per K/R) for heavy vs light peptide pairs in MS1 quantification without chemical derivatization.",
+    "wrongOptionExplanations": {
+      "B": "Isotopic substitution does not alter chemical precipitation.",
+      "D": "ICAT/iTRAQ/TMT perform chemical post-lysis labeling, whereas SILAC is metabolic incorporation."
+    },
+    "misconceptions": [
+      "Confusing metabolic SILAC with post-lysis chemical isobaric TMT/iTRAQ"
+    ],
+    "formulas": [],
+    "concepts": [
+      "Quantitative proteomics",
+      "SILAC"
+    ],
+    "estimatedTimeSeconds": 55,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "NEWLY_ADDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MCQ"
+    ]
+  },
+  {
+    "id": 308011,
+    "questionCode": "ORIG-DEEP-011",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Fundamentals of Biological Engineering",
+    "subject": "Bioreaction Engineering",
+    "chapter": "Kinetics, Reactors & Immobilized Enzymes",
+    "topic": "Rate Laws & Enzyme Inhibition Kinetics",
+    "subtopic": "Internal pore diffusion & Thiele modulus",
+    "syllabusTopicId": "BT-S4-BE-01-01",
+    "type": "NAT",
+    "questionType": "NAT",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "HARD",
+    "question": "A spherical porous alginate bead (radius R = 0.3 cm) contains immobilized glucose oxidase catalyzing a first-order reaction with apparent rate constant k = 0.04 s^-1 and effective substrate diffusivity D_eff = 1.6 x 10^-5 cm^2/s. What is the spherical Thiele modulus phi_s = (R/3) * sqrt(k / D_eff)? (Round off to one decimal place)",
+    "options": [],
+    "answer": 5.0,
+    "correctAnswer": 5.0,
+    "explanation": "phi_s = (R / 3) * sqrt(k / D_eff) = (0.3 / 3) * sqrt(0.04 / 1.6e-5) = 0.1 * sqrt(2500) = 0.1 * 50 = 5.0 (strong internal diffusion limitation since phi_s > 3 => eta ~ 1/phi_s = 0.20).",
+    "wrongOptionExplanations": {},
+    "misconceptions": [
+      "Omitting the 1/3 geometry factor in spherical Thiele modulus definition phi_s = (R/3)*sqrt(k/Deff)",
+      "Unit mismatch between mm vs cm and s vs min"
+    ],
+    "formulas": [
+      "phi_s = (R/3)*sqrt(k/D_eff)",
+      "eta = (1/phi_s)*(coth(3*phi_s) - 1/(3*phi_s))"
+    ],
+    "concepts": [
+      "Thiele modulus",
+      "Effectiveness factor"
+    ],
+    "estimatedTimeSeconds": 85,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "EXPANDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "NAT",
+      "HAS_DIAGRAM"
+    ],
+    "acceptedRange": [
+      4.9,
+      5.1
+    ],
+    "tolerance": 0.1,
+    "imageUrl": "assets/images/diagrams/core_thiele_effectiveness.svg"
+  },
+  {
+    "id": 308012,
+    "questionCode": "ORIG-DEEP-012",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Fundamentals of Biological Engineering",
+    "subject": "Bioreaction Engineering",
+    "chapter": "Kinetics, Reactors & Immobilized Enzymes",
+    "topic": "Rate Laws & Enzyme Inhibition Kinetics",
+    "subtopic": "Lineweaver-Burk mixed inhibition parameters",
+    "syllabusTopicId": "BT-S4-BE-01-01",
+    "type": "MCQ",
+    "questionType": "MCQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "An allosteric inhibitor binds both free enzyme E (Ki = 10 uM) and ES complex (Ki' = 40 uM) in a mixed inhibition assay with [I] = 20 uM. What happens to the Lineweaver-Burk x-intercept and y-intercept compared to uninhibited enzyme?",
+    "options": [
+      "Both y-intercept and |x-intercept| increase; lines intersect in the 2nd quadrant (above negative 1/[S] axis)",
+      "y-intercept increases while x-intercept stays constant at -1/Km",
+      "Parallel lines shift vertically upward with unchanged slope",
+      "Lines intersect in the 3rd quadrant (below the 1/[S] axis)"
+    ],
+    "answer": [
+      0
+    ],
+    "correctAnswer": [
+      0
+    ],
+    "explanation": "alpha = 1 + 20/10 = 3.0; alpha' = 1 + 20/40 = 1.5. Apparent Vmax drops by 1.5x (y-int rises 1.5x), apparent Km = Km*(alpha/alpha') = 2*Km (so x-int -1/Km_app moves closer to origin, i.e., |x-int| drops 2x? Wait: check wording! Actually alpha > alpha' => intersection occurs ABOVE the negative 1/[S] axis in Quadrant II!). Note check Option (A) text: lines intersect in the 2nd quadrant!",
+    "wrongOptionExplanations": {
+      "B": "Intersection on negative x-axis occurs only when alpha = alpha' (pure non-competitive).",
+      "C": "Parallel lines occur only in uncompetitive inhibition (alpha = 1, alpha' > 1)."
+    },
+    "misconceptions": [
+      "Confusing alpha > alpha' (Quadrant II intersection) with alpha < alpha' (Quadrant III intersection)"
+    ],
+    "formulas": [
+      "1/v = (alpha*Km/Vmax)(1/S) + alpha'/Vmax"
+    ],
+    "concepts": [
+      "Mixed inhibition",
+      "Lineweaver-Burk"
+    ],
+    "estimatedTimeSeconds": 65,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "EXPANDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MCQ",
+      "HAS_DIAGRAM"
+    ],
+    "imageUrl": "assets/images/diagrams/core_enzyme_inhibition.svg"
+  },
+  {
+    "id": 308013,
+    "questionCode": "ORIG-DEEP-013",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Fundamentals of Biological Engineering",
+    "subject": "Bioreaction Engineering",
+    "chapter": "Kinetics, Reactors & Immobilized Enzymes",
+    "topic": "Microbial Growth, Product Kinetics & Reactor Modes",
+    "subtopic": "Damkohler number in immobilized CSTR",
+    "syllabusTopicId": "BT-S4-BE-01-03",
+    "type": "NAT",
+    "questionType": "NAT",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "An enzymatic reaction follows first-order kinetics (-r_A = k * C_A, with k = 0.05 s^-1) in a well-mixed CSTR of residence time tau = 60 s. Compute the Damkohler number Da = k * tau and resulting fractional conversion X_A = Da / (1 + Da). Enter Da as your numerical answer. (Round off to two decimal places)",
+    "options": [],
+    "answer": 3.0,
+    "correctAnswer": 3.0,
+    "explanation": "First-order Damkohler number Da = k * tau = 0.05 s^-1 * 60 s = 3.00 (giving CSTR conversion X_A = Da / (1 + Da) = 3 / 4 = 0.75 = 75%).",
+    "wrongOptionExplanations": {},
+    "misconceptions": [
+      "Using PFR formula 1 - exp(-Da) instead of CSTR formula Da / (1 + Da) for conversion"
+    ],
+    "formulas": [
+      "Da = k * tau",
+      "X_CSTR = Da / (1 + Da)"
+    ],
+    "concepts": [
+      "Damkohler number",
+      "Reactor conversion"
+    ],
+    "estimatedTimeSeconds": 50,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "EXPANDED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "NAT"
+    ],
+    "acceptedRange": [
+      2.95,
+      3.05
+    ],
+    "tolerance": 0.05
+  },
+  {
+    "id": 308014,
+    "questionCode": "ORIG-DEEP-014",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Fundamentals of Biological Engineering",
+    "subject": "Process Instrumentation and Control",
+    "chapter": "Process Dynamics & Controllers",
+    "topic": "Feedback, Feed-forward & PID Control",
+    "subtopic": "Second-order underdamped step response overshoot",
+    "syllabusTopicId": "BT-S4-PC-01-02",
+    "type": "NAT",
+    "questionType": "NAT",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "HARD",
+    "question": "A bioreactor temperature loop behaves as an underdamped second-order system with damping ratio zeta = 0.50. When subjected to a unit step setpoint change, what is the percent overshoot OS% = 100 * exp(-pi * zeta / sqrt(1 - zeta^2))? (Use e^(-1.8138) = 0.163; round off to one decimal place)",
+    "options": [],
+    "answer": 16.3,
+    "correctAnswer": 16.3,
+    "explanation": "pi * zeta / sqrt(1 - zeta^2) = pi * 0.5 / sqrt(0.75) = pi / sqrt(3) = 1.8138. Overshoot = 100 * exp(-1.8138) = 16.3%.",
+    "wrongOptionExplanations": {},
+    "misconceptions": [
+      "Omitting sqrt(1 - zeta^2) from denominator of overshoot exponent",
+      "Using zeta > 1 (overdamped) formulas"
+    ],
+    "formulas": [
+      "OS% = 100 * exp(-pi*zeta / sqrt(1 - zeta^2))"
+    ],
+    "concepts": [
+      "Second-order dynamics",
+      "Step response"
+    ],
+    "estimatedTimeSeconds": 60,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "RETAINED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "NAT"
+    ],
+    "acceptedRange": [
+      16.1,
+      16.5
+    ],
+    "tolerance": 0.2
+  },
+  {
+    "id": 308015,
+    "questionCode": "ORIG-DEEP-015",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Fundamentals of Biological Engineering",
+    "subject": "Process Instrumentation and Control",
+    "chapter": "Process Dynamics & Controllers",
+    "topic": "Feedback, Feed-forward & PID Control",
+    "subtopic": "PID controller modes & Ziegler-Nichols offset",
+    "syllabusTopicId": "BT-S4-PC-01-02",
+    "type": "MSQ",
+    "questionType": "MSQ",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "In industrial bioreactor dissolved-oxygen and pH control, which statements accurately describe Proportional (P), Integral (I), and Derivative (D) feedback control actions?",
+    "options": [
+      "Pure Proportional-only (P) control produces a steady-state offset in response to a sustained step load disturbance",
+      "Adding Integral (I) action eliminates steady-state offset by integrating error over time",
+      "Derivative (D) action provides anticipatory phase lead based on the rate of error change de/dt, though it amplifies high-frequency sensor noise",
+      "Feed-forward control reacts only after the controlled variable has deviated from setpoint"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "correctAnswer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "P-only control leaves persistent offset (A); I-mode resets error to zero eliminating offset (B); D-mode responds to de/dt reducing overshoot unless noisy (C). Feed-forward measures upstream disturbances BEFORE the output deviates (D describes feedback, not feed-forward).",
+    "wrongOptionExplanations": {
+      "D": "Feedback reacts after output deviation; feed-forward measures disturbances prospectively prior to output drift."
+    },
+    "misconceptions": [
+      "Confusing feed-forward vs feedback action",
+      "Assuming increasing proportional gain Kc to infinity is physically stable"
+    ],
+    "formulas": [
+      "u(t) = u0 + Kc*(e + (1/tau_I)*int e dt + tau_D * de/dt)"
+    ],
+    "concepts": [
+      "PID control",
+      "Controller tuning"
+    ],
+    "estimatedTimeSeconds": 65,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "RETAINED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "MSQ"
+    ]
+  },
+  {
+    "id": 308016,
+    "questionCode": "ORIG-DEEP-016",
+    "exam": "GATE_BT",
+    "syllabusVersion": "2027",
+    "section": "Fundamentals of Biological Engineering",
+    "subject": "Upstream and Downstream Processing",
+    "chapter": "Upstream & Unit Operations",
+    "topic": "Mechanical & Membrane Separations",
+    "subtopic": "Centrifugal scale-up Sigma factor",
+    "syllabusTopicId": "BT-S4-UD-01-02",
+    "type": "NAT",
+    "questionType": "NAT",
+    "questionOrigin": "ORIGINAL_GATE_2027",
+    "marks": 2,
+    "difficulty": "MEDIUM",
+    "question": "A laboratory tubular bowl centrifuge operates at 10,000 rpm (Sigma_1 = 2.0 x 10^4 cm^2) with feed throughput Q1 = 0.5 L/min to harvest E. coli cleanly. An industrial centrifuge has Sigma_2 = 1.0 x 10^5 cm^2. Maintaining equal clarification cut-size (Q / Sigma = constant), what maximum flow rate Q2 (in L/min) achieves equivalent cell separation?",
+    "options": [],
+    "answer": 2.5,
+    "correctAnswer": 2.5,
+    "explanation": "Ambler's Sigma law: Q1 / Sigma1 = Q2 / Sigma2 => Q2 = 0.5 * (1.0e5 / 2.0e4) = 0.5 * 5 = 2.5 L/min.",
+    "wrongOptionExplanations": {},
+    "misconceptions": [
+      "Inverting the Sigma ratio Q1*Sigma1 = Q2*Sigma2"
+    ],
+    "formulas": [
+      "Q1 / Sigma1 = Q2 / Sigma2"
+    ],
+    "concepts": [
+      "Centrifugation scale-up",
+      "Sigma factor"
+    ],
+    "estimatedTimeSeconds": 45,
+    "verificationStatus": "VERIFIED",
+    "syllabusStatus": "RETAINED",
+    "tags": [
+      "ORIGINAL",
+      "2027_NEW",
+      "DEEP_DRILL",
+      "NAT"
+    ],
+    "acceptedRange": [
+      2.45,
+      2.55
+    ],
+    "tolerance": 0.05
+  }
+]

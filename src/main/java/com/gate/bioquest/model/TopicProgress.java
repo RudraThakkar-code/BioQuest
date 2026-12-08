@@ -4,13 +4,18 @@ import java.time.LocalDate;
 
 public class TopicProgress {
 
+    private String syllabusTopicId;
+    private String section;
     private String subject;
     private String topic;
 
     private double accuracy;
     private int timesTested;
+    private int timesCorrect;
 
     private int mastery;
+    private int streak;
+    private int intervalDays;
 
     private LocalDate lastReviewed;
     private LocalDate nextReview;
@@ -19,6 +24,12 @@ public class TopicProgress {
     private int revisionPriority;
 
     public TopicProgress() {}
+
+    public String getSyllabusTopicId() { return syllabusTopicId; }
+    public void setSyllabusTopicId(String syllabusTopicId) { this.syllabusTopicId = syllabusTopicId; }
+
+    public String getSection() { return section; }
+    public void setSection(String section) { this.section = section; }
 
     public String getSubject() { return subject; }
     public void setSubject(String subject) { this.subject = subject; }

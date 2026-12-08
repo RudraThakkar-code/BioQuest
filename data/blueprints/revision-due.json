@@ -1,0 +1,8 @@
+{
+  "name": "Spaced Repetition Due Today (Up to 20 Qs)",
+  "duration": 35,
+  "mode": "REVISION_DUE",
+  "subjects": {
+    "Biotechnology": 20
+  }
+}

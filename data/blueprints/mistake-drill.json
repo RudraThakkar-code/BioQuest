@@ -1,0 +1,8 @@
+{
+  "name": "Active Mistake Remediation Drill (Up to 20 Qs)",
+  "duration": 40,
+  "mode": "MISTAKE_DRILL",
+  "subjects": {
+    "Biotechnology": 20
+  }
+}

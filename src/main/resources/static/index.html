@@ -3,51 +3,294 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioQuest - GATE Ecosystem</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>BioQuest — GATE 2027 Biotechnology Adaptive Portal</title>
+    <link rel="stylesheet" href="css/gate.css">
 </head>
 <body>
-    <header>
-        <h1 id="headerTitle">BioQuest</h1>
-        <p>Your GATE Biotechnology Preparatory Engine</p>
-    </header>
-    
-    <nav>
-        <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="#" onclick="startTestPrompt()">Start Test</a></li>
-            <li><a href="history.html">History</a></li>
-            <li><a href="performance.html">Performance</a></li>
-            <li><a href="ai.html">AI</a></li>
-        </ul>
-    </nav>
+    <div class="gate-top-strip">
+        <div>
+            <strong>BioQuest</strong> — GATE 2027 Biotechnology Adaptive Platform
+        </div>
+        <div>
+            <span id="todayDateTop"></span>
+            <a href="index.html"><strong>Exam Portal</strong></a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="review.html">Last Scorecard</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
 
-    <main class="container">
-        <section class="card" id="name-section">
-            <h2>Welcome to BioQuest</h2>
-            <p>Please enter your name to begin your preparation.</p>
-            <div style="margin-top: 15px; margin-bottom: 15px;">
-                <input type="text" id="userNameInput" placeholder="Enter your name" style="padding: 8px; width: 100%; max-width: 300px; border: 1px solid #ccc; border-radius: 4px;">
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">GATE<br>2027</div>
             </div>
-            <button class="btn btn-primary" onclick="saveName()">Save & Continue</button>
+            <div class="gate-title-block">
+                <h1>Graduate Aptitude Test in Engineering 2027</h1>
+                <p>Adaptive Biotechnology Mastery Engine (IIT Madras 2027 Syllabus &amp; Official PYQ Corpus)</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="enroll-container">
+        <section id="step-enroll">
+            <div class="candidate-meta-grid">
+                <label for="rollNoInput">Roll No.</label>
+                <input type="text" id="rollNoInput" value="PRACTICE" placeholder="Enter Roll No.">
+
+                <label for="candidateNameInput">Candidate Name</label>
+                <input type="text" id="candidateNameInput" value="BioQuest Candidate" placeholder="Enter your name">
+            </div>
+
+            <table class="gate-table">
+                <thead>
+                    <tr>
+                        <th>Exam Date</th>
+                        <th>Exam Time</th>
+                        <th>Test Centre</th>
+                        <th>Examination / Adaptive Mode</th>
+                        <th>Language</th>
+                        <th>Appear QPaper</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="enrollExamDate">--</td>
+                        <td id="enrollExamTime">09:00-12:00 (180 min)</td>
+                        <td>BioQuest CBT Engine</td>
+                        <td>
+                            <select id="blueprintSelect" onchange="updateBlueprintPreview()">
+                                <option value="gate-2027-bt">Biotechnology — GATE 2027 Full Mock (65 Qs, 100M)</option>
+                                <option value="ai-predicted-2027">AI-Predicted GATE BT 2027 Simulation (65 Qs, 100M)</option>
+                                <option value="nat-math-drill">Parameterized NAT &amp; Engineering Math Speed Drill (15 Fresh Qs)</option>
+                                <option value="adaptive-weekly">Adaptive Weekly 40/30/20/10 Assessment (25 Qs)</option>
+                                <option value="new-2027">New &amp; Expanded GATE 2027 Syllabus Drill (25 Qs)</option>
+                                <option value="pyq-2026">Official GATE BT 2026 Paper (65 Qs, 100M)</option>
+                                <option value="pyq-2025">Official GATE BT 2025 Paper (65 Qs, 100M)</option>
+                                <option value="pyq-2024">Official GATE BT 2024 Paper (65 Qs, 100M)</option>
+                                <option value="weak-topics">Weak Topics Remediation Practice (20 Qs)</option>
+                                <option value="revision-due">Spaced Repetition Due Today (20 Qs)</option>
+                                <option value="mistake-drill">Active Mistake Lifecycle Drill</option>
+                                <option value="week-1">Genetic Engineering Starter Set (15 Qs)</option>
+                            </select>
+                            <div id="resumeDraftBanner" style="display:none;margin-top:6px;padding:7px 10px;background:#fff7ed;border:1px solid #fb923c;border-radius:4px;font-size:12px;color:#9a3412;justify-content:space-between;align-items:center;gap:8px;">
+                                <span id="resumeDraftText">Interrupted test found.</span>
+                                <button type="button" class="gate-btn" style="padding:3px 10px;font-size:11px;background:#ea580c;" onclick="resumeInterruptedExam()">Resume Draft &raquo;</button>
+                            </div>
+                        </td>
+                        <td>ENGLISH</td>
+                        <td>
+                            <button class="gate-btn" onclick="goToInstructions()">Appear</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="portal-grid" id="dashboardGrid">
+                <div class="portal-card">
+                    <h3>Question Bank &amp; PYQ Status</h3>
+                    <div class="portal-metric" id="statBankCount">--</div>
+                    <p id="portalBankSummary" style="font-size:12px;color:#555;margin:4px 0;">Verified GATE BT PYQs (2007–2026) + GATE 2027 original bank across 100% of active topics.</p>
+                    <a href="pyq.html" style="font-size:12px;color:#1b6cb5;">Browse PYQs &raquo;</a>
+                </div>
+                <div class="portal-card">
+                    <h3>Average Concept Mastery</h3>
+                    <div class="portal-metric" id="statMastery">--</div>
+                    <p style="font-size:12px;color:#555;margin:4px 0;">Confidence-calibrated (+20/+10/-10/-25) across <span id="statTopicsTracked">0</span> practiced topics.</p>
+                    <a href="analytics.html" style="font-size:12px;color:#1b6cb5;">Open Analytics &raquo;</a>
+                </div>
+                <div class="portal-card">
+                    <h3>Active Mistakes &amp; Due Reviews</h3>
+                    <div class="portal-metric" id="statDueMistakes">--</div>
+                    <p style="font-size:12px;color:#555;margin:4px 0;"><span id="statDueCount">0</span> spaced-repetition topics due today (1/2/7/21/45d).</p>
+                    <a href="planner.html" style="font-size:12px;color:#1b6cb5;">View Study Plan &raquo;</a>
+                </div>
+                <div class="portal-card">
+                    <h3>Next Recommended Focus</h3>
+                    <div id="nextFocusBox" style="font-size:13px;color:#222;margin-top:6px;">Loading adaptive study recommendation...</div>
+                </div>
+            </div>
         </section>
 
-        <section class="card" id="welcome-section" style="display:none;">
-            <h2 id="welcomeText">Welcome back!</h2>
-            <p>Select an option from the menu to begin your preparation.</p>
-            <button class="btn btn-secondary" onclick="changeName()" style="margin-top: 10px; font-size: 0.8rem; padding: 0.3rem 0.6rem;">Change Name</button>
-        </section>
-        
-        <section class="card" id="start-test-section" style="display:none;">
-            <h3>Start a Test</h3>
-            <label for="blueprintSelect">Select Exam Blueprint:</label>
-            <select id="blueprintSelect">
-                <option value="week-1">Week 1 Test</option>
-            </select>
-            <button class="btn" onclick="startExam()">Launch Exam Engine</button>
+        <section id="step-instructions" style="display: none;">
+            <div class="instructions-box">
+                <h2>General Instructions &amp; Paper Structure</h2>
+                <p><strong>Module:</strong> <span id="instModuleName">Biotechnology</span> | <strong>Duration:</strong> <span id="instDuration">180</span> Minutes</p>
+                <ul>
+                    <li><strong>Total Questions &amp; Marks:</strong> <span id="instSummaryText">65 questions (10 General Aptitude + 55 Biotechnology).</span></li>
+                    <li><strong>Multiple Choice Questions (MCQ):</strong> Carry 1 or 2 marks. Negative marking of <strong>1/3</strong> (for 1-mark) and <strong>2/3</strong> (for 2-mark) applies for wrong answers.</li>
+                    <li><strong>Multiple Select Questions (MSQ) &amp; Numerical Answer Type (NAT):</strong> Carry <strong>0 negative marks</strong>.</li>
+                    <li><strong>Confidence Calibration &amp; Auto-Save:</strong> Mark each response as <em>Confident</em> (+20 / -25 mastery) or <em>Guess</em> (+10 / -10) for adaptive diagnostics. Progress auto-saves automatically.</li>
+                    <li><strong>Question Palette Status:</strong>
+                        <span class="status-pill pill-answered" style="vertical-align:middle;margin:0 4px;"></span> Answered &nbsp;
+                        <span class="status-pill pill-answered_bookmarked" style="vertical-align:middle;margin:0 4px;"></span> Answered, Bookmarked &nbsp;
+                        <span class="status-pill pill-not_answered_bookmarked" style="vertical-align:middle;margin:0 4px;"></span> Not Answered, Bookmarked &nbsp;
+                        <span class="status-pill pill-not_answered" style="vertical-align:middle;margin:0 4px;"></span> Not Answered
+                    </li>
+                </ul>
+                <div class="center-actions">
+                    <button class="gate-btn gate-btn-grey" onclick="backToEnroll()" style="margin-right:10px;">&laquo; Back</button>
+                    <button class="gate-btn" onclick="startExam()">Start The Test</button>
+                </div>
+            </div>
         </section>
     </main>
 
-    <script src="js/main.js"></script>
+    <script>
+        const API_BASE = '/api';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+            document.getElementById('todayDateTop').textContent = now.toDateString();
+            document.getElementById('enrollExamDate').textContent = dateStr;
+
+            const savedName = localStorage.getItem('userName');
+            const savedRoll = localStorage.getItem('rollNo');
+            if (savedName) document.getElementById('candidateNameInput').value = savedName;
+            if (savedRoll) document.getElementById('rollNoInput').value = savedRoll;
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const bpParam = urlParams.get('blueprint');
+            if (bpParam) {
+                const sel = document.getElementById('blueprintSelect');
+                if ([...sel.options].some(o => o.value === bpParam)) sel.value = bpParam;
+            }
+
+            updateBlueprintPreview();
+            loadDashboardSummary();
+        });
+
+        async function loadDashboardSummary() {
+            try {
+                const [aRes, pRes, pyqRes, draftRes] = await Promise.all([
+                    fetch(`${API_BASE}/analytics`),
+                    fetch(`${API_BASE}/planner`),
+                    fetch(`${API_BASE}/pyq?limit=1`),
+                    fetch(`${API_BASE}/draft/active`)
+                ]);
+                if (pyqRes.ok) {
+                    const pyqData = await pyqRes.json();
+                    const years = (pyqData.yearsAvailable || []).slice().sort((a, b) => Number(b) - Number(a));
+                    const sel = document.getElementById('blueprintSelect');
+                    if (years.length && sel) {
+                        const prevVal = sel.value;
+                        [...sel.options].forEach(o => { if (o.value.startsWith('pyq-')) o.remove(); });
+                        const anchor = [...sel.options].find(o => o.value === 'weak-topics');
+                        years.forEach(yr => {
+                            const opt = document.createElement('option');
+                            opt.value = `pyq-${yr}`;
+                            opt.textContent = Number(yr) < 2010
+                                ? `GATE ${yr} Biotechnology Section Paper (XL-${Number(yr)===2008?'L':'J'})`
+                                : `Official GATE BT ${yr} Paper (65 Qs, 100M)`;
+                            sel.insertBefore(opt, anchor || null);
+                        });
+                        const bpParam = new URLSearchParams(window.location.search).get('blueprint');
+                        if (bpParam && [...sel.options].some(o => o.value === bpParam)) {
+                            sel.value = bpParam;
+                            updateBlueprintPreview();
+                        }
+                        else if ([...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
+                    }
+                    const sumEl = document.getElementById('portalBankSummary');
+                    if (sumEl) {
+                        sumEl.textContent = `${pyqData.total || 1172} verified GATE BT PYQs (2007–2026) + GATE 2027 original bank across 100% of active topics.`;
+                    }
+                }
+                if (draftRes.ok) {
+                    const d = await draftRes.json();
+                    if (d && d.blueprintId && d.timeLeft > 30) {
+                        window._activeServerDraft = d;
+                        const banner = document.getElementById('resumeDraftBanner');
+                        const txt = document.getElementById('resumeDraftText');
+                        const ansCount = Object.values(d.responses || {}).filter(r => r && r.userResponse !== null && r.userResponse !== '' && (!Array.isArray(r.userResponse) || r.userResponse.length > 0)).length;
+                        if (txt) txt.textContent = `Interrupted test: ${d.blueprintName || d.blueprintId} (${ansCount}/${d.questionsCount || '?'} answered)`;
+                        if (banner) banner.style.display = 'flex';
+                    }
+                }
+                if (aRes.ok) {
+                    const a = await aRes.json();
+                    document.getElementById('statBankCount').textContent = `${a.totalBankQuestions} Qs`;
+                    document.getElementById('statMastery').textContent = `${a.averageMastery}%`;
+                    document.getElementById('statTopicsTracked').textContent = a.topicsTracked;
+                    const activeM = (a.mistakeSummary && a.mistakeSummary.ACTIVE) || 0;
+                    const reviewM = (a.mistakeSummary && a.mistakeSummary.REVIEW) || 0;
+                    document.getElementById('statDueMistakes').textContent = `${activeM} Active / ${reviewM} Review`;
+                }
+                if (pRes.ok) {
+                    const p = await pRes.json();
+                    document.getElementById('statDueCount').textContent = p.dueTodayCount || 0;
+                    const top = (p.topStudyRecommendations || [])[0];
+                    const box = document.getElementById('nextFocusBox');
+                    if (top) {
+                        box.innerHTML = `<strong>${top.topic}</strong><br><span style="color:#555;font-size:12px;">${top.subject} • ${top.reason}</span><br><button class="gate-btn" style="margin-top:8px;padding:4px 10px;font-size:12px;" onclick="launchTopicPractice('${top.syllabusTopicId}', '${encodeURIComponent(top.topic)}')">Practice Now</button>`;
+                    } else {
+                        box.textContent = 'Start a GATE 2027 diagnostic mock to calibrate your study queue.';
+                    }
+                }
+            } catch (e) {
+                console.warn('Dashboard summary unavailable', e);
+            }
+        }
+
+        function launchTopicPractice(topicId, topicName) {
+            localStorage.setItem('userName', document.getElementById('candidateNameInput').value.trim() || 'BioQuest Candidate');
+            localStorage.setItem('rollNo', document.getElementById('rollNoInput').value.trim() || 'PRACTICE');
+            window.location.href = `exam.html?blueprint=custom&topicId=${encodeURIComponent(topicId)}&topicName=${topicName}&count=15`;
+        }
+
+        async function updateBlueprintPreview() {
+            const bpId = document.getElementById('blueprintSelect').value;
+            try {
+                const res = await fetch(`${API_BASE}/blueprint/${bpId}`);
+                if (res.ok) {
+                    const bp = await res.json();
+                    document.getElementById('enrollExamTime').textContent = `09:00 (${bp.duration} min)`;
+                    document.getElementById('instDuration').textContent = bp.duration;
+                    document.getElementById('instModuleName').textContent = bp.name;
+                    const totalQs = Object.values(bp.subjects || {}).reduce((a, b) => a + b, 0);
+                    const secSummary = Object.entries(bp.subjects || {}).map(([k, v]) => `${v} ${k}`).join(' + ');
+                    document.getElementById('instSummaryText').textContent = `${totalQs} questions (${secSummary}).`;
+                }
+            } catch (e) {
+                console.warn('Blueprint preview fallback', e);
+            }
+        }
+
+        function goToInstructions() {
+            const name = document.getElementById('candidateNameInput').value.trim() || 'BioQuest Candidate';
+            const roll = document.getElementById('rollNoInput').value.trim() || 'PRACTICE';
+            localStorage.setItem('userName', name);
+            localStorage.setItem('rollNo', roll);
+            localStorage.setItem('currentBlueprint', document.getElementById('blueprintSelect').value);
+
+            document.getElementById('step-enroll').style.display = 'none';
+            document.getElementById('step-instructions').style.display = 'block';
+        }
+
+        function backToEnroll() {
+            document.getElementById('step-instructions').style.display = 'none';
+            document.getElementById('step-enroll').style.display = 'block';
+        }
+
+        function startExam() {
+            const bp = document.getElementById('blueprintSelect').value;
+            localStorage.setItem('currentBlueprint', bp);
+            window.location.href = `exam.html?blueprint=${encodeURIComponent(bp)}`;
+        }
+
+        function resumeInterruptedExam() {
+            const d = window._activeServerDraft;
+            if (!d || !d.blueprintId) return;
+            localStorage.setItem('currentBlueprint', d.blueprintId);
+            localStorage.setItem('resumeActiveServerDraft', '1');
+            window.location.href = `exam.html?blueprint=${encodeURIComponent(d.blueprintId)}`;
+        }
+    </script>
 </body>
 </html>

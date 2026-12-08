@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuest — GATE BT Previous Year Question Browser</title>
+    <link rel="stylesheet" href="css/gate.css">
+</head>
+<body>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — Official GATE BT Previous Year Question Archive</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html"><strong>PYQ Browser</strong></a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="review.html">Last Scorecard</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
+
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">PYQ<br>BANK</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>Official GATE Biotechnology PYQ Archive (2007–2026 Verified)</h1>
+                <p id="pyqCoverageMeta">Loading verified corpus metadata...</p>
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="gate-btn" style="text-decoration:none;" href="exam.html?blueprint=pyq-2026">Attempt 2026 Full Paper</a>
+            <a class="gate-btn gate-btn-grey" style="text-decoration:none;" href="exam.html?blueprint=pyq-2025">Attempt 2025</a>
+            <a class="gate-btn gate-btn-grey" style="text-decoration:none;" href="exam.html?blueprint=pyq-2020">Attempt 2020</a>
+            <a class="gate-btn gate-btn-grey" style="text-decoration:none;" href="exam.html?blueprint=pyq-2016">Attempt 2016</a>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <div class="filter-grid">
+            <div>
+                <label style="font-size:12px;font-weight:bold;">Year</label>
+                <select id="fYear" onchange="fetchPyqs()">
+                    <option value="">All Verified Years (2007–2026)</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:12px;font-weight:bold;">GATE 2027 Section</label>
+                <select id="fSection" onchange="fetchPyqs()">
+                    <option value="">All Sections</option>
+                    <option value="General Aptitude">General Aptitude</option>
+                    <option value="Engineering Mathematics">Sec 1: Engineering Mathematics</option>
+                    <option value="General Biology">Sec 2: General Biology</option>
+                    <option value="Genetics, Cellular and Molecular Biology">Sec 3: Genetics, Cell &amp; MolBio</option>
+                    <option value="Fundamentals of Biological Engineering">Sec 4: Biological Engineering</option>
+                    <option value="Plant, Animal and Microbial Biotechnology">Sec 5: Plant, Animal &amp; Microbial</option>
+                    <option value="Recombinant DNA Technology and Other Tools in Biotechnology">Sec 6: RDT &amp; Tools</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:12px;font-weight:bold;">Question Type</label>
+                <select id="fType" onchange="fetchPyqs()">
+                    <option value="">All Types</option>
+                    <option value="MCQ">MCQ</option>
+                    <option value="MSQ">MSQ</option>
+                    <option value="NAT">NAT</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:12px;font-weight:bold;">2027 Relevance</label>
+                <select id="fStatus" onchange="fetchPyqs()">
+                    <option value="">All (Include Archived Legacy)</option>
+                    <option value="RETAINED">Retained in 2027</option>
+                    <option value="EXPANDED">Expanded in 2027</option>
+                    <option value="NEWLY_ADDED">Newly Added / Explicit in 2027</option>
+                    <option value="REMOVED_ARCHIVED">Removed in 2027 (Archived)</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:12px;font-weight:bold;">Keyword Search</label>
+                <input type="text" id="fSearch" placeholder="Search wording, topic, code..." oninput="debouncedFetch()">
+            </div>
+        </div>
+
+        <div id="pyqList"></div>
+    </main>
+
+    <script>
+        let timer = null;
+        let lastPyqs = [];
+        let renderLimit = 80;
+        document.addEventListener('DOMContentLoaded', fetchPyqs);
+
+        function escHtml(s) {
+            return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function debouncedFetch() {
+            clearTimeout(timer);
+            timer = setTimeout(fetchPyqs, 200);
+        }
+
+        function formatPyqAns(q) {
+            if (q.type === 'NAT') {
+                const ar = q.acceptedRange ? ` (Official range: ${escHtml(q.acceptedRange[0])} to ${escHtml(q.acceptedRange[1])})` : '';
+                return `${escHtml(q.answer)}${ar}`;
+            }
+            const arr = Array.isArray(q.answer) ? q.answer : [q.answer];
+            return arr.map(idx => `(${String.fromCharCode(65 + Number(idx))}) ${escHtml(q.options && q.options[idx] !== undefined ? q.options[idx] : idx)}`).join(' ; ');
+        }
+
+        async function fetchPyqs() {
+            const container = document.getElementById('pyqList');
+            const params = new URLSearchParams({
+                year: document.getElementById('fYear').value,
+                section: document.getElementById('fSection').value,
+                type: document.getElementById('fType').value,
+                syllabusStatus: document.getElementById('fStatus').value,
+                search: document.getElementById('fSearch').value
+            });
+            try {
+                const res = await fetch(`/api/pyq?${params.toString()}`);
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || `HTTP ${res.status}`);
+                }
+                const yrSel = document.getElementById('fYear');
+                if (yrSel && yrSel.options.length <= 1 && Array.isArray(data.yearsAvailable)) {
+                    const years = data.yearsAvailable.slice().sort((a, b) => Number(b) - Number(a));
+                    years.forEach(yr => {
+                        const opt = document.createElement('option');
+                        opt.value = yr;
+                        opt.textContent = Number(yr) < 2010 ? `${yr} (GATE XL-${Number(yr)===2008?'L':'J'} BT Section)` : `${yr} (Official GATE BT)`;
+                        yrSel.appendChild(opt);
+                    });
+                }
+                document.getElementById('pyqCoverageMeta').textContent =
+                    `Showing ${data.filteredCount} of ${data.totalVerifiedCorpus} verified GATE BT PYQs (2007–2026 across ${data.yearsAvailable ? data.yearsAvailable.length : 20} papers)`;
+
+                lastPyqs = data.questions || [];
+                renderLimit = 80;
+                renderPyqSlice();
+            } catch (err) {
+                document.getElementById('pyqCoverageMeta').textContent = 'PYQ Archive API unavailable';
+                container.innerHTML = `<div class="instructions-box" style="border-color:#c9302c;background:#fff5f5;color:#991b1b;">
+                    <strong>Unable to load PYQ Browser:</strong> ${escHtml(err.message)}. Make sure the latest BioQuestServer is running on port 8080 (run <code>start-bioquest.bat</code>).
+                </div>`;
+            }
+        }
+
+        function showMorePyqs() {
+            renderLimit += 120;
+            renderPyqSlice();
+        }
+
+        function renderPyqSlice() {
+            const container = document.getElementById('pyqList');
+            if (!lastPyqs.length) {
+                container.innerHTML = '<div class="instructions-box"><p>No verified PYQs match your selected filters.</p></div>';
+                return;
+            }
+            const shown = lastPyqs.slice(0, renderLimit);
+            let html = shown.map(q => `
+                <div class="review-item" style="border-left-color:${q.syllabusStatus === 'REMOVED_ARCHIVED' ? '#c9302c' : '#1b6cb5'};">
+                    <div class="review-meta">
+                        <span><strong>${escHtml(q.questionCode)}</strong> • ${escHtml(q.section)} -> ${escHtml(q.subject)} -> ${escHtml(q.topic)}</span>
+                        <span><span class="badge badge-${escHtml(q.syllabusStatus)}">${escHtml(q.syllabusStatus)}</span> • ${escHtml(q.type)} • ${escHtml(q.marks)}M • ${escHtml(q.difficulty)}</span>
+                    </div>
+                    <div style="white-space:pre-wrap;margin-bottom:8px;">${escHtml(q.question)}</div>
+                    ${q.imageUrl ? `<div style="margin:8px 0;"><img src="${escHtml(q.imageUrl.startsWith('/') ? q.imageUrl : '/' + q.imageUrl)}" alt="PYQ Diagram" style="max-width:100%;max-height:280px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;padding:4px;"></div>` : ''}
+                    ${(q.options && q.options.length) ? `<ol type="A" style="margin:6px 0 8px 20px;font-size:13px;">${q.options.map(o => `<li>${escHtml(o)}</li>`).join('')}</ol>` : ''}
+                    <details style="margin-top:6px;">
+                        <summary style="cursor:pointer;color:#1b6cb5;font-weight:bold;font-size:13px;">Show Official Final Answer Key &amp; Detailed Solution</summary>
+                        <div style="margin-top:8px;font-size:13px;color:#2b7a2b;"><strong>Official Answer:</strong> ${formatPyqAns(q)}</div>
+                        ${(q.formulas && q.formulas.length) ? `<div style="margin-top:4px;">${q.formulas.map(f => `<span class="formula-chip">${escHtml(f)}</span>`).join('')}</div>` : ''}
+                        <div class="review-explanation"><strong>Solution:</strong> ${escHtml(q.explanation)}</div>
+                        <div style="font-size:11px;color:#666;margin-top:4px;">Key Ref: ${escHtml(q.officialAnswerKeyReference || 'Official IIT/IISc Final Key')}</div>
+                    </details>
+                </div>
+            `).join('');
+            if (lastPyqs.length > renderLimit) {
+                html += `<div style="text-align:center;margin:16px 0;">
+                    <button class="gate-btn" onclick="showMorePyqs()">Load More PYQs (Showing ${shown.length} of ${lastPyqs.length})</button>
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

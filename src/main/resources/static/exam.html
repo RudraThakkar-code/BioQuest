@@ -3,92 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioQuest - Exam Engine</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/exam.css">
+    <title>BioQuest — GATE Exam Interface</title>
+    <link rel="stylesheet" href="css/gate.css">
 </head>
 <body class="exam-body">
-    <header class="exam-header">
-        <div class="exam-title"><span id="headerName">BioQuest</span> - <span id="examName">Loading...</span></div>
-        <div class="timer">Time Left: <span id="timeRemaining">--:--</span></div>
-    </header>
-
-    <div class="exam-container">
-        <div class="main-panel">
-            <div class="question-header">
-                <div>Question <span id="qNumber">1</span> <span class="q-type" id="qType">(MCQ)</span></div>
-                <div>Marks: <span id="qMarks">1</span></div>
-            </div>
-            
-            <div class="question-content" id="questionText">Loading question...</div>
-            
-            <div class="options-container" id="optionsContainer">
-                <!-- Options will be injected here -->
-            </div>
-            
-            <div class="nat-container" id="natContainer" style="display:none;">
-                <label>Answer: </label>
-                <input type="number" step="any" id="natInput" placeholder="Enter numerical value">
-            </div>
-
-            <div class="action-buttons">
-                <button class="btn btn-secondary" onclick="markForReview()">Mark for Review & Next</button>
-                <button class="btn btn-secondary" onclick="clearResponse()">Clear Response</button>
-                <button class="btn btn-primary" onclick="saveAndNext()">Save & Next</button>
-            </div>
-        </div>
-
-        <div class="side-panel">
-            <div class="calculator-btn-container">
-                <button class="btn btn-calc" onclick="toggleCalculator()">Virtual Calculator</button>
-            </div>
-            
-            <div class="palette-header">Question Palette:</div>
-            <div class="palette-legend">
-                <div class="legend-item"><div class="badge status-answered"></div> Answered</div>
-                <div class="legend-item"><div class="badge status-not_answered"></div> Not Answered</div>
-                <div class="legend-item"><div class="badge status-not_visited"></div> Not Visited</div>
-                <div class="legend-item"><div class="badge status-marked_review"></div> Marked for Review</div>
-                <div class="legend-item"><div class="badge status-answered_review"></div> Answered & Marked for Review</div>
-            </div>
-            <div class="question-palette" id="questionPalette">
-                <!-- Buttons will be injected here -->
-            </div>
-            
-            <button class="btn btn-submit-exam" onclick="submitExam()">Submit Exam</button>
+    <div class="gate-top-strip">
+        <div id="examTitleStrip">BioQuest — GATE Biotechnology</div>
+        <div>
+            Roll No: <strong id="topRollNo">PRACTICE</strong> |
+            Candidate Name: <strong id="topCandName">Candidate</strong> |
+            Date: <strong id="topExamDate">--</strong>
         </div>
     </div>
-    
-    <!-- Virtual Calculator Modal placeholder -->
-    <div id="calculatorModal" class="modal">
-        <div class="modal-content calc-content">
-            <span class="close" onclick="toggleCalculator()">&times;</span>
-            <div id="calculator-mount">
-                <p>Calculator will be loaded here.</p>
-                <!-- Simple fallback calculator for now -->
-                <input type="text" id="calc-display" disabled style="width: 100%; margin-bottom: 10px;">
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;">
-                    <button onclick="document.getElementById('calc-display').value += '7'">7</button>
-                    <button onclick="document.getElementById('calc-display').value += '8'">8</button>
-                    <button onclick="document.getElementById('calc-display').value += '9'">9</button>
-                    <button onclick="document.getElementById('calc-display').value += '/'">/</button>
-                    
-                    <button onclick="document.getElementById('calc-display').value += '4'">4</button>
-                    <button onclick="document.getElementById('calc-display').value += '5'">5</button>
-                    <button onclick="document.getElementById('calc-display').value += '6'">6</button>
-                    <button onclick="document.getElementById('calc-display').value += '*'">*</button>
-                    
-                    <button onclick="document.getElementById('calc-display').value += '1'">1</button>
-                    <button onclick="document.getElementById('calc-display').value += '2'">2</button>
-                    <button onclick="document.getElementById('calc-display').value += '3'">3</button>
-                    <button onclick="document.getElementById('calc-display').value += '-'">-</button>
-                    
-                    <button onclick="document.getElementById('calc-display').value += '0'">0</button>
-                    <button onclick="document.getElementById('calc-display').value += '.'">.</button>
-                    <button onclick="try{document.getElementById('calc-display').value = eval(document.getElementById('calc-display').value)}catch(e){}">=</button>
-                    <button onclick="document.getElementById('calc-display').value += '+'">+</button>
-                    <button onclick="document.getElementById('calc-display').value = ''" style="grid-column: span 4;">Clear</button>
+
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">GATE<br>2027</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>Graduate Aptitude Test in Engineering 2027</h1>
+                <p id="examNameSubtitle">BioQuest Preparatory Engine — Biotechnology</p>
+            </div>
+        </div>
+        <div class="gate-timer-box">
+            Time Left <span id="timeRemaining">03:00:00</span>
+        </div>
+    </header>
+
+    <div class="exam-workspace">
+        <!-- Left Summary Panel -->
+        <aside class="summary-sidebar" id="summarySidebar">
+            <div class="sidebar-header">Summary Panel</div>
+            <div class="summary-stats">
+                <div class="stat-row">
+                    <strong>Total Questions</strong>
+                    <strong id="countTotal">0</strong>
                 </div>
+                <div class="stat-row">
+                    <span class="stat-label-wrap"><span class="status-pill pill-answered"></span> Answered</span>
+                    <strong id="countAnswered">0</strong>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label-wrap"><span class="status-pill pill-answered_bookmarked"></span> Answered, Bookmarked</span>
+                    <strong id="countAnsweredBookmarked">0</strong>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label-wrap"><span class="status-pill pill-not_answered_bookmarked"></span> Not Answered, Bookmarked</span>
+                    <strong id="countNotAnsweredBookmarked">0</strong>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label-wrap"><span class="status-pill pill-not_answered"></span> Not Answered</span>
+                    <strong id="countNotAnswered">0</strong>
+                </div>
+            </div>
+
+            <div id="sectionPalettesContainer">
+                <!-- Section headers and 5-column palettes injected here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="gate-btn" onclick="confirmSubmitExam()">Submit Exam</button>
+            </div>
+        </aside>
+
+        <!-- Main Question Area -->
+        <main class="question-area">
+            <div class="section-toolbar">
+                <div class="section-toolbar-left">
+                    <button class="collapse-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Summary Panel">&laquo;</button>
+                    <span class="active-section-label" id="activeSectionLabel">GA</span>
+                    <div class="section-tabs-inline" id="inlineSectionTabs">
+                        <!-- Quick section switcher buttons -->
+                    </div>
+                </div>
+                <div class="utility-icons">
+                    <button class="icon-btn" onclick="openModal('summaryModal')" title="Section Summary">&#9685;</button>
+                    <button class="icon-btn" onclick="openModal('calculatorModal')" title="Virtual Scientific Calculator">&#128425;</button>
+                    <button class="icon-btn" onclick="openQuestionPaperModal()" title="Full Question Paper">&#128196;</button>
+                    <button class="icon-btn" onclick="openModal('profileModal')" title="Candidate Profile">&#128100;</button>
+                    <button class="icon-btn grey-icon" onclick="adjustZoom(-1)" title="Zoom Out">A-</button>
+                    <button class="icon-btn grey-icon" onclick="adjustZoom(1)" title="Zoom In">A+</button>
+                </div>
+            </div>
+
+            <div class="question-strip">
+                <div class="question-strip-left">
+                    <strong>Question No. <span id="qNumber">1</span></strong>
+                    <span id="qTypeLabel">Multiple Choice Question</span>
+                </div>
+                <div class="question-strip-right">
+                    Marks <strong id="qMarks">1</strong> ; Negative Marks: <span class="neg-marks" id="qNegMarks">1/3</span>
+                </div>
+            </div>
+
+            <div class="bookmark-bar confidence-bar" style="justify-content:space-between;">
+                <div class="confidence-bar">
+                    <label>
+                        <input type="checkbox" id="bookmarkCheckbox" onchange="toggleBookmark()">
+                        Bookmark this Question
+                    </label>
+                    <span class="conf-pill" title="Confident: +20 mastery if right, -25 if wrong">
+                        <input type="radio" name="confidenceToggle" id="confConfident" value="CONFIDENT" checked onchange="setConfidence('CONFIDENT')">
+                        <label for="confConfident" style="cursor:pointer;">Confident</label>
+                    </span>
+                    <span class="conf-pill" title="Guess: +10 mastery if right, -10 if wrong">
+                        <input type="radio" name="confidenceToggle" id="confGuess" value="GUESS" onchange="setConfidence('GUESS')">
+                        <label for="confGuess" style="cursor:pointer;">Guess</label>
+                    </span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span id="autosaveStatus" style="font-size:11px;color:#3c9d3c;">Auto-save ready</span>
+                    <button class="gate-btn gate-btn-grey" style="padding:3px 9px;font-size:11px;" onclick="reportCurrentQuestion()">Report Issue</button>
+                </div>
+            </div>
+
+            <div class="question-scroll" id="questionScroll">
+                <div class="question-text" id="questionText">Loading question...</div>
+                <div id="questionDiagramWrap" style="display:none;margin:12px 0;">
+                    <img id="questionDiagramImg" src="" alt="Question Diagram" style="max-width:100%;max-height:330px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;padding:6px;">
+                </div>
+                <div class="options-list" id="optionsContainer"></div>
+
+                <!-- NAT Input + Virtual Keypad -->
+                <div class="nat-box" id="natContainer" style="display: none;">
+                    <div class="nat-input-row">
+                        <input type="text" id="natInput" placeholder="Enter numerical value" oninput="onNatInputChanged()">
+                        <button class="gate-btn" onclick="confirmNatAnswer()">Confirm Answer</button>
+                    </div>
+                    <div class="nat-keypad">
+                        <button class="nat-key" onclick="natKey('clear')">Clear</button>
+                        <button class="nat-key span-2" onclick="natKey('del')">Delete</button>
+                        <button class="nat-key" onclick="natKey('7')">7</button>
+                        <button class="nat-key" onclick="natKey('8')">8</button>
+                        <button class="nat-key" onclick="natKey('9')">9</button>
+                        <button class="nat-key" onclick="natKey('4')">4</button>
+                        <button class="nat-key" onclick="natKey('5')">5</button>
+                        <button class="nat-key" onclick="natKey('6')">6</button>
+                        <button class="nat-key" onclick="natKey('1')">1</button>
+                        <button class="nat-key" onclick="natKey('2')">2</button>
+                        <button class="nat-key" onclick="natKey('3')">3</button>
+                        <button class="nat-key" onclick="natKey('0')">0</button>
+                        <button class="nat-key" onclick="natKey('sign')">±</button>
+                        <button class="nat-key" onclick="natKey('.')">.</button>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="question-footer">
+                <button class="gate-btn" onclick="prevQuestion()">&laquo; Previous</button>
+                <button class="gate-btn" onclick="saveAndNext()">Save &amp; Next &raquo;</button>
+                <button class="gate-btn gate-btn-red" onclick="clearResponse()">Clear Response</button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Virtual Scientific Calculator Modal (TCS iON GATE Parity) -->
+    <div id="calculatorModal" class="gate-modal">
+        <div class="gate-modal-card calc-card" style="max-width:410px;">
+            <div class="gate-modal-header">
+                <span>GATE Virtual Scientific Calculator</span>
+                <button class="gate-modal-close" onclick="closeModal('calculatorModal')">&times;</button>
+            </div>
+            <div class="gate-modal-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;color:#334155;">
+                    <div>
+                        <button type="button" class="calc-btn op" id="calcDegBtn" style="padding:3px 8px;font-size:11px;background:#1d4ed8;color:#fff;" onclick="setCalcAngleMode('DEG')">Deg</button>
+                        <button type="button" class="calc-btn op" id="calcRadBtn" style="padding:3px 8px;font-size:11px;" onclick="setCalcAngleMode('RAD')">Rad</button>
+                    </div>
+                    <span id="calcMemBadge" style="font-weight:700;color:#b45309;">Mem: 0</span>
+                </div>
+                <input type="text" id="calcDisplay" class="calc-display" readonly value="0">
+                <div class="calc-grid" style="grid-template-columns:repeat(5,1fr);">
+                    <button class="calc-btn op" onclick="calcMem('MC')">MC</button>
+                    <button class="calc-btn op" onclick="calcMem('MR')">MR</button>
+                    <button class="calc-btn op" onclick="calcMem('MS')">MS</button>
+                    <button class="calc-btn op" onclick="calcMem('M+')">M+</button>
+                    <button class="calc-btn op" onclick="calcMem('M-')">M-</button>
+
+                    <button class="calc-btn op" onclick="calcFn('sin')">sin</button>
+                    <button class="calc-btn op" onclick="calcFn('cos')">cos</button>
+                    <button class="calc-btn op" onclick="calcFn('tan')">tan</button>
+                    <button class="calc-btn op" onclick="calcFn('log')">log</button>
+                    <button class="calc-btn op" onclick="calcFn('ln')">ln</button>
+
+                    <button class="calc-btn op" onclick="calcFn('asin')">sin⁻¹</button>
+                    <button class="calc-btn op" onclick="calcFn('acos')">cos⁻¹</button>
+                    <button class="calc-btn op" onclick="calcFn('atan')">tan⁻¹</button>
+                    <button class="calc-btn op" onclick="calcFn('pow10')">10^x</button>
+                    <button class="calc-btn op" onclick="calcFn('exp')">e^x</button>
+
+                    <button class="calc-btn op" onclick="calcFn('sqrt')">√x</button>
+                    <button class="calc-btn op" onclick="calcFn('cbrt')">³√x</button>
+                    <button class="calc-btn op" onclick="calcFn('sq')">x²</button>
+                    <button class="calc-btn op" onclick="calcFn('cube')">x³</button>
+                    <button class="calc-btn op" onclick="calcToken('**')">x^y</button>
+
+                    <button class="calc-btn op" onclick="calcFn('inv')">1/x</button>
+                    <button class="calc-btn op" onclick="calcFn('fact')">n!</button>
+                    <button class="calc-btn op" onclick="calcFn('abs')">|x|</button>
+                    <button class="calc-btn op" onclick="calcToken('(')">(</button>
+                    <button class="calc-btn op" onclick="calcToken(')')">)</button>
+
+                    <button class="calc-btn" onclick="calcToken('7')">7</button>
+                    <button class="calc-btn" onclick="calcToken('8')">8</button>
+                    <button class="calc-btn" onclick="calcToken('9')">9</button>
+                    <button class="calc-btn op" onclick="calcToken('/')">/</button>
+                    <button class="calc-btn clr" onclick="calcBackspace()">⌫</button>
+
+                    <button class="calc-btn" onclick="calcToken('4')">4</button>
+                    <button class="calc-btn" onclick="calcToken('5')">5</button>
+                    <button class="calc-btn" onclick="calcToken('6')">6</button>
+                    <button class="calc-btn op" onclick="calcToken('*')">*</button>
+                    <button class="calc-btn clr" onclick="calcClear()">C</button>
+
+                    <button class="calc-btn" onclick="calcToken('1')">1</button>
+                    <button class="calc-btn" onclick="calcToken('2')">2</button>
+                    <button class="calc-btn" onclick="calcToken('3')">3</button>
+                    <button class="calc-btn op" onclick="calcToken('-')">-</button>
+                    <button class="calc-btn op" onclick="calcConst('PI')">π</button>
+
+                    <button class="calc-btn" onclick="calcToken('0')">0</button>
+                    <button class="calc-btn" onclick="calcToken('.')">.</button>
+                    <button class="calc-btn op" onclick="calcConst('E')">e</button>
+                    <button class="calc-btn op" onclick="calcToken('+')">+</button>
+                    <button class="calc-btn eq" onclick="calcEval()">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Question Paper Modal -->
+    <div id="questionPaperModal" class="gate-modal">
+        <div class="gate-modal-card">
+            <div class="gate-modal-header">
+                <span>Question Paper Overview</span>
+                <button class="gate-modal-close" onclick="closeModal('questionPaperModal')">&times;</button>
+            </div>
+            <div class="gate-modal-body" id="questionPaperBody"></div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summaryModal" class="gate-modal">
+        <div class="gate-modal-card" style="max-width: 520px;">
+            <div class="gate-modal-header">
+                <span>Section-wise Attempt Summary</span>
+                <button class="gate-modal-close" onclick="closeModal('summaryModal')">&times;</button>
+            </div>
+            <div class="gate-modal-body" id="summaryModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Candidate Profile Modal -->
+    <div id="profileModal" class="gate-modal">
+        <div class="gate-modal-card" style="max-width: 420px;">
+            <div class="gate-modal-header">
+                <span>Candidate Profile</span>
+                <button class="gate-modal-close" onclick="closeModal('profileModal')">&times;</button>
+            </div>
+            <div class="gate-modal-body">
+                <p><strong>Candidate Name:</strong> <span id="profName">--</span></p>
+                <p><strong>Roll No.:</strong> <span id="profRoll">--</span></p>
+                <p><strong>Module:</strong> <span id="profModule">--</span></p>
             </div>
         </div>
     </div>
