@@ -220,6 +220,14 @@ public class ExamEngineService {
         sanitized.setTopic(q.getTopic());
         sanitized.setQuestion(q.getQuestion());
         sanitized.setOptions(q.getOptions());
+        sanitized.setSection(q.getSection());
+        sanitized.setSyllabusTopicId(q.getSyllabusTopicId());
+        sanitized.setSyllabusStatus(q.getSyllabusStatus());
+        sanitized.setQuestionCode(q.getQuestionCode());
+        sanitized.setYear(q.getYear());
+        sanitized.setImageUrl(q.getImageUrl());
+        sanitized.setEstimatedTimeSeconds(q.getEstimatedTimeSeconds());
+        sanitized.setTags(q.getTags());
         // Do not copy answer, explanation, source, tolerance, priority
         return sanitized;
     }

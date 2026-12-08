@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuest — AI Predictive Engine &amp; GATE BT 2027 Forecast</title>
+    <link rel="stylesheet" href="css/gate.css">
+    <style>
+        .pred-kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+        .pred-kpi { border:1px solid #cbd5e1; border-radius:6px; padding:12px; background:#fff; }
+        .pred-kpi .val { font-size:22px; font-weight:700; color:#1b6cb5; margin-top:4px; }
+        .pred-kpi .lbl { font-size:11px; text-transform:uppercase; color:#64748b; letter-spacing:0.4px; }
+        .pred-badge { display:inline-block; padding:2px 7px; border-radius:3px; font-size:11px; font-weight:700; }
+        .badge-new { background:#dcfce7; color:#166534; }
+        .badge-exp { background:#dbeafe; color:#1e40af; }
+        .badge-ret { background:#f1f5f9; color:#334155; }
+        .badge-nat { background:#fef3c7; color:#92400e; }
+        .badge-msq { background:#f3e8ff; color:#6b21a8; }
+        .badge-mcq { background:#e0f2fe; color:#075985; }
+        .prob-bar-bg { width:90px; height:8px; background:#e2e8f0; border-radius:4px; display:inline-block; vertical-align:middle; margin-right:6px; overflow:hidden; }
+        .prob-bar-fill { height:100%; background:#1b6cb5; }
+        .lab-card { border:2px solid #1b6cb5; border-radius:6px; padding:16px; background:#f8fafc; }
+        .lab-opt { display:block; padding:9px 12px; margin:6px 0; border:1px solid #cbd5e1; border-radius:4px; background:#fff; cursor:pointer; }
+        .lab-opt:hover { border-color:#1b6cb5; background:#eff6ff; }
+        .plan-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+        .plan-card { border:1px solid #cbd5e1; border-left:4px solid #1b6cb5; border-radius:6px; padding:12px; background:#fff; }
+        .pair-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; }
+        .pair-card { border:1px solid #e2e8f0; border-left:4px solid #ea580c; border-radius:6px; padding:12px; background:#fffaf5; }
+        .tbl-wrap { overflow-x:auto; }
+        table.pred-tbl { width:100%; border-collapse:collapse; font-size:12.5px; }
+        table.pred-tbl th, table.pred-tbl td { border:1px solid #e2e8f0; padding:7px 9px; text-align:left; vertical-align:top; }
+        table.pred-tbl th { background:#f1f5f9; font-weight:700; color:#1e293b; }
+    </style>
+</head>
+<body>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — Statistical PYQ Intelligence &amp; AI Question Generator (GATE BT 2027)</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html"><strong>AI Predictor</strong></a>
+            <a href="review.html">Last Scorecard</a>
+            <a href="history.html">History</a>
+        </div>
+    </div>
+
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">AI<br>2027</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>GATE Biotechnology 2027 — AI Prediction &amp; Planning Engine</h1>
+                <p>Data-Driven Topic Forecasting (2007–2026 PYQs + IIT Madras 2027 Shift + Live AIR-1 Risk Gaps + Infinite Practice Lab)</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <div id="methodNote" style="padding:10px 14px;background:#fffbeb;border:1px solid #f59e0b;border-radius:6px;margin-bottom:14px;font-size:12.5px;color:#78350f;">
+            Loading statistical prediction model...
+        </div>
+
+        <div class="pred-kpi-grid" id="predKpiGrid">
+            <div class="pred-kpi"><div class="lbl">Verified PYQs Analyzed</div><div class="val" id="kpiPyqs">--</div></div>
+            <div class="pred-kpi"><div class="lbl">Active 2027 Topics</div><div class="val" id="kpiTopics">--</div></div>
+            <div class="pred-kpi"><div class="lbl">2027 New / Expanded</div><div class="val" id="kpiNewExp">--</div></div>
+            <div class="pred-kpi"><div class="lbl">High AIR-1 Risk Gaps</div><div class="val" id="kpiRisk" style="color:#dc2626;">--</div></div>
+            <div class="pred-kpi"><div class="lbl">2021–26 NAT / MSQ Share</div><div class="val" id="kpiShift">--</div></div>
+            <div class="pred-kpi" style="background:#eff6ff;border-color:#93c5fd;">
+                <div class="lbl">AI Mocks &amp; NAT Speed Drill</div>
+                <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
+                    <a href="index.html?blueprint=ai-predicted-2027" class="gate-btn" style="text-decoration:none;display:inline-block;padding:5px 9px;font-size:11.5px;">Configure 65-Q Mock &raquo;</a>
+                    <a href="exam.html?blueprint=nat-math-drill" class="gate-btn gate-btn-grey" style="text-decoration:none;display:inline-block;padding:5px 9px;font-size:11.5px;">Launch 15-Q NAT/Math Drill &raquo;</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE AI PREDICTIVE QUESTION GENERATOR LAB -->
+        <section class="scorecard-box" id="aiLabSection">
+            <div class="scorecard-title">Live AI Predictive GATE BT 2027 Question Generator Lab</div>
+            <div class="scorecard-body">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+                    <label style="font-size:12.5px;font-weight:700;">Target Topic:
+                        <select id="labTopicSelect" style="padding:6px 8px;border:1px solid #cbd5e1;max-width:420px;">
+                            <option value="auto">Auto-Pick Highest AIR-1 Risk Topic (Recommended)</option>
+                        </select>
+                    </label>
+                    <label style="font-size:12.5px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+                        <input type="checkbox" id="useOllamaToggle"> Use Local Ollama (qwen3:4b) if running
+                    </label>
+                    <button type="button" class="gate-btn" onclick="generatePredictiveQuestion()">Generate Fresh Predicted Question</button>
+                </div>
+
+                <div id="labCard" class="lab-card">
+                    Click <strong>"Generate Fresh Predicted Question"</strong> above (or click <strong>[AI Q]</strong> on any topic row below) to synthesize an exam-grade GATE BT 2027 question with exact derivations &amp; trap warnings.
+                </div>
+            </div>
+        </section>
+
+        <!-- 7-DAY AI STUDY SCHEDULE -->
+        <section class="scorecard-box">
+            <div class="scorecard-title">AI 7-Day AIR-1 Priority Study Schedule (Highest Probability × Lowest Mastery)</div>
+            <div class="scorecard-body">
+                <div class="plan-grid" id="sevenDayGrid">Loading 7-day AI study plan...</div>
+            </div>
+        </section>
+
+        <!-- 2010-2026 FORMAT SHIFT SVG -->
+        <section class="scorecard-box">
+            <div class="scorecard-title">Historical GATE BT Format Shift (2010–2026 Official Papers: MCQ vs MSQ vs NAT)</div>
+            <div class="scorecard-body">
+                <div id="formatTrendChart" style="overflow-x:auto;">Loading chart...</div>
+            </div>
+        </section>
+
+        <!-- CROSS-TOPIC 2-MARK INTEGRATION RADAR -->
+        <section class="scorecard-box">
+            <div class="scorecard-title">High-Probability Cross-Topic 2-Mark Integration Pairs (2027 Radar)</div>
+            <div class="scorecard-body">
+                <div class="pair-grid" id="pairsGrid">Loading integration pairs...</div>
+            </div>
+        </section>
+
+        <!-- FULL 77-TOPIC FORECAST MATRIX -->
+        <section class="scorecard-box">
+            <div class="scorecard-title">Complete GATE BT 2027 Topic Probability &amp; AIR-1 Gap Matrix</div>
+            <div class="scorecard-body">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                    <input type="text" id="filterText" oninput="renderTopicTable()" placeholder="Search topic, subject or ID..." style="padding:6px 10px;border:1px solid #cbd5e1;min-width:220px;">
+                    <select id="filterSection" onchange="renderTopicTable()" style="padding:6px 8px;border:1px solid #cbd5e1;">
+                        <option value="">All Sections</option>
+                    </select>
+                    <select id="filterStatus" onchange="renderTopicTable()" style="padding:6px 8px;border:1px solid #cbd5e1;">
+                        <option value="">All 2027 Statuses</option>
+                        <option value="NEWLY_ADDED">NEWLY_ADDED</option>
+                        <option value="EXPANDED">EXPANDED</option>
+                        <option value="RETAINED">RETAINED</option>
+                    </select>
+                    <select id="filterSort" onchange="renderTopicTable()" style="padding:6px 8px;border:1px solid #cbd5e1;">
+                        <option value="prob">Sort: Highest 2027 Probability</option>
+                        <option value="risk">Sort: Highest AIR-1 Risk Gap</option>
+                        <option value="hist">Sort: Historical PYQ Count</option>
+                    </select>
+                </div>
+                <div class="tbl-wrap">
+                    <table class="pred-tbl">
+                        <thead>
+                            <tr>
+                                <th>Topic (GATE BT 2027)</th>
+                                <th>2027 Status</th>
+                                <th>PYQs (Last Yr)</th>
+                                <th>Predicted Format</th>
+                                <th>2027 Prob Score</th>
+                                <th>Your Mastery</th>
+                                <th>AIR-1 Risk</th>
+                                <th>AI Rationale</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topicTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = window.location.origin + '/api';
+        let predData = null;
+        let currentLabQ = null;
+
+        document.addEventListener('DOMContentLoaded', loadPredictions);
+
+        async function loadPredictions() {
+            try {
+                const res = await fetch(`${API_BASE}/predictions`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                predData = await res.json();
+                renderDashboard();
+            } catch (e) {
+                document.getElementById('methodNote').textContent = 'Failed to load predictions: ' + e.message;
+            }
+        }
+
+        function esc(s) {
+            return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+        }
+
+        function renderDashboard() {
+            const s = predData.summary || {};
+            document.getElementById('methodNote').innerHTML = `<strong>Statistical Model Note:</strong> ${esc(s.methodologyNote)}`;
+            document.getElementById('kpiPyqs').textContent = s.totalPyqsAnalyzed ?? '--';
+            document.getElementById('kpiTopics').textContent = s.activeTopicsCount ?? '--';
+            document.getElementById('kpiNewExp').textContent = `${s.newlyAddedCount || 0} New / ${s.expandedCount || 0} Exp`;
+            document.getElementById('kpiRisk').textContent = `${s.highRiskTopicsCount || 0} Topics`;
+            document.getElementById('kpiShift').textContent = `${s.natShare2021to2026Pct || 0}% NAT • ${s.msqShare2021to2026Pct || 0}% MSQ`;
+
+            // Populate topic dropdowns
+            const forecasts = predData.topicForecasts || [];
+            const labSel = document.getElementById('labTopicSelect');
+            const secSel = document.getElementById('filterSection');
+            const secs = new Set();
+
+            const verifiedGroup = document.createElement('optgroup');
+            verifiedGroup.label = '⚡ Verified Numeric & Deep MSQ Generators';
+            const otherGroup = document.createElement('optgroup');
+            otherGroup.label = 'All Other GATE BT 2027 Topics (AI / Concept Remix)';
+
+            forecasts.forEach(f => {
+                secs.add(f.section);
+                const opt = document.createElement('option');
+                opt.value = f.syllabusTopicId;
+                opt.textContent = `[Prob ${f.probabilityScore} | Risk ${f.air1RiskScore}] ${f.topicName} (${f.syllabusTopicId})`;
+                if (f.hasVerifiedGenerator) verifiedGroup.appendChild(opt);
+                else otherGroup.appendChild(opt);
+            });
+            labSel.appendChild(verifiedGroup);
+            labSel.appendChild(otherGroup);
+
+            [...secs].sort().forEach(sec => {
+                const o = document.createElement('option');
+                o.value = sec;
+                o.textContent = sec;
+                secSel.appendChild(o);
+            });
+
+            renderSevenDayPlan(predData.sevenDayPlan || []);
+            renderTrendChart(predData.yearFormatTrend || []);
+            renderPairs(predData.multiConceptPairs || []);
+            renderTopicTable();
+        }
+
+        function renderSevenDayPlan(days) {
+            const box = document.getElementById('sevenDayGrid');
+            box.innerHTML = days.map(d => {
+                const badgeCls = d.syllabusStatus === 'NEWLY_ADDED' ? 'badge-new' : (d.syllabusStatus === 'EXPANDED' ? 'badge-exp' : 'badge-ret');
+                return `
+                    <div class="plan-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <strong style="color:#1b6cb5;">${esc(d.day)}</strong>
+                            <span class="pred-badge ${badgeCls}">${esc(d.syllabusStatus)}</span>
+                        </div>
+                        <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">${esc(d.topicName)}</div>
+                        <div style="font-size:11.5px;color:#64748b;margin-bottom:6px;">${esc(d.section)}</div>
+                        <div style="font-size:12px;margin-bottom:6px;">
+                            <strong>Prob:</strong> ${d.probabilityScore}/100 &bull;
+                            <strong style="color:#dc2626;">AIR-1 Risk:</strong> ${d.air1RiskScore} &bull;
+                            <strong>Style:</strong> ${esc(d.likelyFormat)}
+                        </div>
+                        <div style="font-size:12px;color:#334155;margin-bottom:10px;">${esc(d.focusAction)}</div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <a href="${esc(d.drillUrl)}" class="gate-btn" style="padding:4px 9px;font-size:11px;text-decoration:none;">Launch ${d.targetQuestions}-Q Drill</a>
+                            <button type="button" class="gate-btn gate-btn-grey" style="padding:4px 9px;font-size:11px;" onclick="jumpToLab('${esc(d.syllabusTopicId)}')">AI Question</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTrendChart(rows) {
+            if (!rows.length) return;
+            const W = 780, H = 210, padL = 42, padB = 28, padT = 18;
+            const barW = Math.floor((W - padL - 20) / rows.length) - 6;
+            const innerH = H - padB - padT;
+            let bars = '';
+            rows.forEach((r, idx) => {
+                const x = padL + idx * (barW + 6);
+                const mcqH = Math.round((r.mcqPct / 100) * innerH);
+                const msqH = Math.round((r.msqPct / 100) * innerH);
+                const natH = innerH - mcqH - msqH;
+                let yCursor = padT;
+                // Top: NAT (amber), Middle: MSQ (purple), Bottom: MCQ (blue)
+                if (natH > 0) {
+                    bars += `<rect x="${x}" y="${yCursor}" width="${barW}" height="${natH}" fill="#f59e0b"><title>${r.year}: NAT ${r.nat}/${r.total} (${r.natPct}%)</title></rect>`;
+                    yCursor += natH;
+                }
+                if (msqH > 0) {
+                    bars += `<rect x="${x}" y="${yCursor}" width="${barW}" height="${msqH}" fill="#9333ea"><title>${r.year}: MSQ ${r.msq}/${r.total} (${r.msqPct}%)</title></rect>`;
+                    yCursor += msqH;
+                }
+                if (mcqH > 0) {
+                    bars += `<rect x="${x}" y="${yCursor}" width="${barW}" height="${mcqH}" fill="#1b6cb5"><title>${r.year}: MCQ ${r.mcq}/${r.total} (${r.mcqPct}%)</title></rect>`;
+                }
+                bars += `<text x="${x + barW/2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#334155">'${String(r.year).slice(2)}</text>`;
+            });
+            document.getElementById('formatTrendChart').innerHTML = `
+                <div style="font-size:12px;margin-bottom:8px;">
+                    <span style="display:inline-block;width:12px;height:12px;background:#1b6cb5;vertical-align:middle;"></span> MCQ &nbsp;&nbsp;
+                    <span style="display:inline-block;width:12px;height:12px;background:#9333ea;vertical-align:middle;"></span> MSQ (Introduced 2021) &nbsp;&nbsp;
+                    <span style="display:inline-block;width:12px;height:12px;background:#f59e0b;vertical-align:middle;"></span> NAT (Introduced 2014)
+                </div>
+                <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto;border:1px solid #e2e8f0;background:#fff;">
+                    <text x="6" y="${padT+8}" font-size="10" fill="#64748b">100%</text>
+                    <text x="12" y="${padT + innerH/2}" font-size="10" fill="#64748b">50%</text>
+                    <text x="18" y="${padT + innerH}" font-size="10" fill="#64748b">0%</text>
+                    ${bars}
+                </svg>
+            `;
+        }
+
+        function renderPairs(pairs) {
+            document.getElementById('pairsGrid').innerHTML = pairs.map(p => `
+                <div class="pair-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                        <span style="font-size:11px;font-weight:700;color:#c2410c;">CROSS-TOPIC BRIDGE</span>
+                        <span class="pred-badge badge-nat">${esc(p.expectedFormat)}</span>
+                    </div>
+                    <div style="font-weight:700;font-size:13px;margin-bottom:5px;">${esc(p.topicA)} + ${esc(p.topicB)}</div>
+                    <div style="font-size:12px;color:#334155;margin-bottom:8px;">${esc(p.integrationPattern)}</div>
+                    <button type="button" class="gate-btn gate-btn-grey" style="padding:3px 8px;font-size:11px;" onclick="jumpToLab('${esc(p.topicIdA)}')">Practice ${esc(p.topicIdA)}</button>
+                    <button type="button" class="gate-btn gate-btn-grey" style="padding:3px 8px;font-size:11px;" onclick="jumpToLab('${esc(p.topicIdB)}')">Practice ${esc(p.topicIdB)}</button>
+                </div>
+            `).join('');
+        }
+
+        function renderTopicTable() {
+            if (!predData) return;
+            const q = (document.getElementById('filterText').value || '').toLowerCase();
+            const sec = document.getElementById('filterSection').value;
+            const st = document.getElementById('filterStatus').value;
+            const sortBy = document.getElementById('filterSort').value;
+
+            let list = (predData.topicForecasts || []).filter(f => {
+                if (sec && f.section !== sec) return false;
+                if (st && f.syllabusStatus !== st) return false;
+                if (q && !(f.topicName.toLowerCase().includes(q) || f.subject.toLowerCase().includes(q) || f.syllabusTopicId.toLowerCase().includes(q))) return false;
+                return true;
+            });
+
+            list.sort((a, b) => {
+                if (sortBy === 'risk') return b.air1RiskScore - a.air1RiskScore;
+                if (sortBy === 'hist') return b.historicalCount - a.historicalCount;
+                return b.probabilityScore - a.probabilityScore;
+            });
+
+            document.getElementById('topicTableBody').innerHTML = list.map(f => {
+                const stCls = f.syllabusStatus === 'NEWLY_ADDED' ? 'badge-new' : (f.syllabusStatus === 'EXPANDED' ? 'badge-exp' : 'badge-ret');
+                const fmtCls = f.likelyFormat === 'NAT-Heavy' ? 'badge-nat' : (f.likelyFormat === 'MSQ-Prone' ? 'badge-msq' : 'badge-mcq');
+                const lastYr = f.lastSeenYear > 0 ? f.lastSeenYear : 'New/None';
+                const drillHref = `exam.html?blueprint=custom&topicId=${encodeURIComponent(f.syllabusTopicId)}&count=15&topicName=${encodeURIComponent(f.topicName)}`;
+                return `
+                    <tr>
+                        <td>
+                            <strong>${esc(f.topicName)}</strong><br>
+                            <span style="font-size:11px;color:#64748b;">${esc(f.syllabusTopicId)} &bull; ${esc(f.section)} &rarr; ${esc(f.subject)}</span>
+                            ${f.hasVerifiedGenerator ? '<br><span style="font-size:10.5px;color:#15803d;font-weight:700;">⚡ Live Parameterized/Deep Generator</span>' : ''}
+                        </td>
+                        <td><span class="pred-badge ${stCls}">${esc(f.syllabusStatus)}</span></td>
+                        <td><strong>${f.historicalCount}</strong> <span style="color:#64748b;">(${f.historicalMarks}M)</span><br><span style="font-size:11px;">Last: ${esc(lastYr)}</span></td>
+                        <td><span class="pred-badge ${fmtCls}">${esc(f.likelyFormat)}</span></td>
+                        <td>
+                            <div class="prob-bar-bg"><div class="prob-bar-fill" style="width:${Math.min(100, f.probabilityScore)}%;"></div></div>
+                            <strong>${f.probabilityScore}</strong>
+                        </td>
+                        <td>${f.currentMastery}%</td>
+                        <td style="font-weight:700;color:${f.air1RiskScore>=60?'#dc2626':(f.air1RiskScore>=40?'#d97706':'#15803d')};">${f.air1RiskScore}</td>
+                        <td style="font-size:11.5px;max-width:240px;">${esc(f.aiRationale)}</td>
+                        <td style="white-space:nowrap;">
+                            <button type="button" class="gate-btn" style="padding:3px 7px;font-size:11px;" onclick="jumpToLab('${esc(f.syllabusTopicId)}')">AI Q</button>
+                            <a href="${drillHref}" class="gate-btn gate-btn-grey" style="padding:3px 7px;font-size:11px;text-decoration:none;">Drill 15Q</a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function jumpToLab(topicId) {
+            const sel = document.getElementById('labTopicSelect');
+            sel.value = topicId;
+            document.getElementById('aiLabSection').scrollIntoView({ behavior: 'smooth' });
+            generatePredictiveQuestion();
+        }
+
+        async function generatePredictiveQuestion() {
+            const topicId = document.getElementById('labTopicSelect').value || 'auto';
+            const useOllama = document.getElementById('useOllamaToggle').checked;
+            const card = document.getElementById('labCard');
+            card.innerHTML = '<em>Synthesizing fresh predicted GATE BT 2027 question...</em>';
+
+            try {
+                const res = await fetch(`${API_BASE}/ai-predict-question`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ topicId, useOllama })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const q = await res.json();
+                currentLabQ = q;
+                renderLabQuestion(q);
+            } catch (e) {
+                card.innerHTML = `<span style="color:#dc2626;">Generation failed: ${esc(e.message)}</span>`;
+            }
+        }
+
+        function renderLabQuestion(q) {
+            const card = document.getElementById('labCard');
+            const type = String(q.type || 'MCQ').toUpperCase();
+            let inputHtml = '';
+            if (type === 'NAT') {
+                inputHtml = `
+                    <div style="margin:12px 0;">
+                        <label style="font-weight:700;font-size:13px;">Enter Numerical Answer (NAT):
+                            <input type="number" step="any" id="labNatInput" placeholder="e.g. 12.5" style="padding:7px 10px;border:1px solid #94a3b8;border-radius:4px;width:160px;margin-left:8px;">
+                        </label>
+                    </div>
+                `;
+            } else if (type === 'MSQ') {
+                inputHtml = (q.options || []).map((opt, idx) => `
+                    <label class="lab-opt"><input type="checkbox" name="labMsqOpt" value="${idx}"> <strong>(${String.fromCharCode(65+idx)})</strong> ${esc(opt)}</label>
+                `).join('');
+            } else {
+                inputHtml = (q.options || []).map((opt, idx) => `
+                    <label class="lab-opt"><input type="radio" name="labMcqOpt" value="${idx}"> <strong>(${String.fromCharCode(65+idx)})</strong> ${esc(opt)}</label>
+                `).join('');
+            }
+
+            card.innerHTML = `
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <div>
+                        <span class="pred-badge badge-exp">${esc(q.type)}</span>
+                        <span class="pred-badge badge-ret">${esc(q.marks)}M</span>
+                        <span class="pred-badge badge-new">${esc(q.source)}</span>
+                        <strong style="margin-left:6px;">${esc(q.topicName || q.syllabusTopicId)}</strong>
+                    </div>
+                    <div style="font-size:11.5px;color:#475569;">${esc(q.section)} &bull; ${esc(q.syllabusStatus)}</div>
+                </div>
+                <div style="font-size:12px;color:#1e40af;background:#eff6ff;padding:6px 10px;border-radius:4px;margin-bottom:10px;">
+                    <strong>AI Priority Basis:</strong> ${esc(q.predictionRationale)}
+                </div>
+                <div style="font-size:15px;font-weight:600;line-height:1.5;color:#0f172a;margin-bottom:10px;">${esc(q.question)}</div>
+                ${inputHtml}
+                <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="gate-btn" onclick="gradeLabQuestion()">Check Answer &amp; Reveal Derivation</button>
+                    <button type="button" class="gate-btn gate-btn-grey" onclick="generatePredictiveQuestion()">Next Fresh Variant &raquo;</button>
+                </div>
+                <div id="labVerdict" style="margin-top:12px;"></div>
+            `;
+        }
+
+        function gradeLabQuestion() {
+            if (!currentLabQ) return;
+            const q = currentLabQ;
+            const type = String(q.type || 'MCQ').toUpperCase();
+            let correct = false;
+            let displayAns = '';
+
+            if (type === 'NAT') {
+                const raw = parseFloat(document.getElementById('labNatInput')?.value);
+                const rng = q.acceptedRange;
+                displayAns = Array.isArray(rng) && rng.length === 2
+                    ? `${q.answer} (Accepted: ${rng[0]} to ${rng[1]})`
+                    : String(q.answer);
+                if (!Number.isNaN(raw)) {
+                    if (Array.isArray(rng) && rng.length === 2) {
+                        correct = raw >= Number(rng[0]) - 1e-6 && raw <= Number(rng[1]) + 1e-6;
+                    } else {
+                        correct = Math.abs(raw - Number(q.answer)) <= 0.05;
+                    }
+                }
+            } else if (type === 'MSQ') {
+                const chosen = [...document.querySelectorAll('input[name="labMsqOpt"]:checked')].map(el => Number(el.value)).sort((a,b)=>a-b);
+                const exp = (Array.isArray(q.answer) ? q.answer : [q.answer]).map(Number).sort((a,b)=>a-b);
+                displayAns = exp.map(i => String.fromCharCode(65 + i)).join(', ');
+                correct = chosen.length === exp.length && chosen.every((v, i) => v === exp[i]);
+            } else {
+                const sel = document.querySelector('input[name="labMcqOpt"]:checked');
+                const exp = Number(q.answer);
+                displayAns = String.fromCharCode(65 + exp);
+                correct = sel ? Number(sel.value) === exp : false;
+            }
+
+            const steps = (q.stepByStep || []).map(s => `<li>${esc(s)}</li>`).join('');
+            const formulas = (q.formulas || []).length ? `<p style="margin:6px 0;"><strong>Key Formulas:</strong> ${(q.formulas || []).map(esc).join(' &bull; ')}</p>` : '';
+            document.getElementById('labVerdict').innerHTML = `
+                <div style="padding:12px;border-radius:6px;border:1px solid ${correct ? '#22c55e' : '#ef4444'};background:${correct ? '#f0fdf4' : '#fef2f2'};">
+                    <div style="font-weight:700;font-size:14px;color:${correct ? '#166534' : '#991b1b'};margin-bottom:6px;">
+                        ${correct ? '✓ CORRECT! Verified Derivation:' : '✕ INCORRECT OR UNANSWERED — Official Answer: ' + esc(displayAns)}
+                    </div>
+                    ${formulas}
+                    ${steps ? `<ol style="margin:6px 0 6px 20px;font-size:13px;">${steps}</ol>` : ''}
+                    <p style="margin:6px 0;font-size:13px;">${esc(q.explanation)}</p>
+                    ${q.trapAlert ? `<div style="margin-top:8px;padding:8px;background:#fff7ed;border-left:4px solid #ea580c;font-size:12.5px;color:#9a3412;"><strong>⚠ AIR-1 Trap Alert:</strong> ${esc(q.trapAlert)}</div>` : ''}
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

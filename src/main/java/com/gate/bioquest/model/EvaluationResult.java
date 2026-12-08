@@ -25,6 +25,7 @@ public class EvaluationResult {
         private Object userResponse;
         private boolean isCorrect;
         private double marksAwarded;
+        private String rootCause;
 
         public Question getQuestion() { return question; }
         public void setQuestion(Question question) { this.question = question; }
@@ -37,5 +38,8 @@ public class EvaluationResult {
 
         public double getMarksAwarded() { return marksAwarded; }
         public void setMarksAwarded(double marksAwarded) { this.marksAwarded = marksAwarded; }
+
+        public String getRootCause() { return rootCause; }
+        public void setRootCause(String rootCause) { this.rootCause = rootCause; }
     }
 }

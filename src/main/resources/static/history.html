@@ -3,100 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioQuest - Test History</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>BioQuest — Attempt History</title>
+    <link rel="stylesheet" href="css/gate.css">
 </head>
 <body>
-    <header>
-        <h1 id="headerTitle">BioQuest - Attempt History</h1>
-        <p>Track your past tests and monitor your progress over time.</p>
-    </header>
-    
-    <nav>
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="history.html" class="active">History</a></li>
-            <li><a href="performance.html">Performance</a></li>
-            <li><a href="ai.html">AI</a></li>
-        </ul>
-    </nav>
+    <div class="gate-top-strip">
+        <div><strong>BioQuest</strong> — Attempt History</div>
+        <div>
+            <a href="index.html">Exam Portal</a>
+            <a href="syllabus.html">Syllabus</a>
+            <a href="pyq.html">PYQ Browser</a>
+            <a href="analytics.html">Analytics &amp; Mistakes</a>
+            <a href="planner.html">Planner &amp; Formulas</a>
+            <a href="predictor.html">AI Predictor</a>
+            <a href="review.html">Last Scorecard</a>
+        </div>
+    </div>
 
-    <main class="container">
-        <section class="card">
-            <h2>Previous Tests</h2>
-            <table class="perf-table" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
-                <thead style="background: #f8f9fa;">
-                    <tr>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Date</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Score</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Attempted</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Correct</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Accuracy</th>
-                        <th style="padding: 10px; border: 1px solid #ddd;">Time Used</th>
-                    </tr>
-                </thead>
-                <tbody id="historyTableBody">
-                    <!-- Data injected here -->
-                </tbody>
-            </table>
+    <header class="gate-banner">
+        <div class="gate-brand">
+            <div class="gate-emblem">
+                <div class="gate-seal">BIO<br>QUEST</div>
+                <div class="gate-seal">GATE<br>2027</div>
+            </div>
+            <div class="gate-title-block">
+                <h1>Attempt History</h1>
+                <p>Previous Mock Test Sessions</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="scorecard-wrap">
+        <section class="scorecard-box" id="historyChartBox" style="display:none;margin-bottom:16px;">
+            <div class="scorecard-title">GATE BT Mock Score &amp; Accuracy Trend</div>
+            <div class="scorecard-body" id="historyChartBody"></div>
         </section>
+        <table class="gate-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Mode / Paper</th>
+                    <th>Attempted</th>
+                    <th>Correct</th>
+                    <th>Accuracy</th>
+                    <th>Marks (Normalized)</th>
+                    <th>Time Used</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody">
+                <tr><td colspan="7">Loading attempts...</td></tr>
+            </tbody>
+        </table>
     </main>
 
     <script>
-        const API_BASE = '/api';
-        
-        function formatTime(seconds) {
-            const m = Math.floor(seconds / 60);
-            const s = seconds % 60;
-            return `${m}m ${s}s`;
-        }
-        
-        function formatDate(isoString) {
-            const d = new Date(isoString);
-            return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-        }
-
-        function ensureName() {
-            const userName = localStorage.getItem('userName');
-            if (!userName) {
-                window.location.href = 'index.html';
-                return null;
-            }
-            const titleObj = document.getElementById('headerTitle');
-            if (titleObj) titleObj.textContent = `${userName}'s BioQuest - Attempt History`;
-            return userName;
-        }
-
         document.addEventListener('DOMContentLoaded', async () => {
-            if (!ensureName()) return;
-
+            const tbody = document.getElementById('historyBody');
             try {
-                const res = await fetch(`${API_BASE}/attempts`);
-                const records = await res.json();
-                const tbody = document.getElementById('historyTableBody');
-                
-                if (records.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 15px;">No past attempts found.</td></tr>';
+                const res = await fetch('/api/attempts');
+                const attempts = await res.json();
+                if (!attempts.length) {
+                    tbody.innerHTML = '<tr><td colspan="7">No attempts recorded yet.</td></tr>';
                     return;
                 }
-                
-                records.forEach(rec => {
-                    const tr = document.createElement('tr');
-                    const accColor = rec.accuracy >= 70 ? 'var(--success)' : (rec.accuracy <= 40 ? 'var(--danger)' : 'var(--text-color)');
-                    
-                    tr.innerHTML = `
-                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${formatDate(rec.date)}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; font-weight: bold; color: var(--primary-color)">${rec.totalMarks.toFixed(2)}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${rec.totalAttempted}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${rec.totalCorrect}</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center; color: ${accColor}; font-weight: bold;">${rec.accuracy.toFixed(1)}%</td>
-                        <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">${formatTime(rec.timeUsed)}</td>
+                const chrono = attempts.slice().reverse();
+                const chartBox = document.getElementById('historyChartBox');
+                const chartBody = document.getElementById('historyChartBody');
+                if (chartBox && chartBody && chrono.length) {
+                    const w = 720, h = 160, pad = 28;
+                    const accPts = chrono.map((a, i) => {
+                        const x = chrono.length === 1 ? w/2 : pad + (i*(w - 2*pad))/(chrono.length - 1);
+                        const y = h - pad - ((Math.min(100, Math.max(0, Number(a.accuracy || 0)))/100)*(h - 2*pad));
+                        return `${x.toFixed(1)},${y.toFixed(1)}`;
+                    });
+                    const normPts = chrono.map((a, i) => {
+                        const x = chrono.length === 1 ? w/2 : pad + (i*(w - 2*pad))/(chrono.length - 1);
+                        const y = h - pad - ((Math.min(100, Math.max(0, Number(a.normalizedPercent || 0)))/100)*(h - 2*pad));
+                        return `${x.toFixed(1)},${y.toFixed(1)}`;
+                    });
+                    chartBody.innerHTML = `
+                        <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-height:175px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;">
+                            <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#94a3b8"/>
+                            <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h-pad}" stroke="#94a3b8"/>
+                            <polyline points="${accPts.join(' ')}" fill="none" stroke="#1b6cb5" stroke-width="2.5"/>
+                            <polyline points="${normPts.join(' ')}" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5,3"/>
+                        </svg>
+                        <div style="font-size:11px;color:#555;margin-top:4px;"><span style="color:#1b6cb5;font-weight:bold;">Blue Solid:</span> Accuracy % | <span style="color:#16a34a;font-weight:bold;">Green Dashed:</span> Normalized Score %</div>
                     `;
-                    tbody.appendChild(tr);
-                });
+                    chartBox.style.display = 'block';
+                }
+                tbody.innerHTML = attempts.map(a => `
+                    <tr>
+                        <td>${new Date(a.date).toLocaleString()}</td>
+                        <td><strong>${a.mode || a.attemptId}</strong><br><code style="font-size:11px;color:#666;">${a.attemptId}</code></td>
+                        <td>${a.totalAttempted}</td>
+                        <td>${a.totalCorrect}</td>
+                        <td>${Number(a.accuracy || 0).toFixed(1)}%</td>
+                        <td><strong>${Number(a.totalMarks || 0).toFixed(2)}</strong> (${Number(a.normalizedPercent || 0).toFixed(1)}%)</td>
+                        <td>${Math.floor((a.timeUsed || 0) / 60)}m ${(a.timeUsed || 0) % 60}s</td>
+                    </tr>
+                `).join('');
             } catch (e) {
-                console.error("Failed to load history", e);
-                document.getElementById('historyTableBody').innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Error loading data.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7">Could not load attempt history.</td></tr>';
             }
         });
     </script>

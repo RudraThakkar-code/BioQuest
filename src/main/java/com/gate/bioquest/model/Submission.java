@@ -23,6 +23,7 @@ public class Submission {
         private Object userResponse; // List<Integer> for MCQ/MSQ, Double/String for NAT
         private String status; // answered, not_answered, marked_review, answered_review
         private ConfidenceLevel confidence;
+        private Integer timeSpentSeconds;
 
         public Long getQuestionId() { return questionId; }
         public void setQuestionId(Long questionId) { this.questionId = questionId; }
@@ -35,5 +36,8 @@ public class Submission {
 
         public ConfidenceLevel getConfidence() { return confidence; }
         public void setConfidence(ConfidenceLevel confidence) { this.confidence = confidence; }
+
+        public Integer getTimeSpentSeconds() { return timeSpentSeconds; }
+        public void setTimeSpentSeconds(Integer timeSpentSeconds) { this.timeSpentSeconds = timeSpentSeconds; }
     }
 }

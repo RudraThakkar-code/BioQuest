@@ -1,0 +1,9 @@
+{
+  "name": "GATE 2027 Adaptive Weekly Assessment (25 Qs)",
+  "duration": 50,
+  "mode": "ADAPTIVE_40_30_20_10",
+  "subjects": {
+    "General Aptitude": 4,
+    "Biotechnology": 21
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" width="540" height="300" font-family="Arial, Helvetica, sans-serif"><rect width="540" height="300" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="6"/><text x="270" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Immobilized Enzyme Catalyst: Effectiveness Factor vs Thiele Modulus</text>
+  <line x1="75" y1="245" x2="495" y2="245" stroke="#334155" stroke-width="2"/>
+  <line x1="75" y1="45" x2="75" y2="245" stroke="#334155" stroke-width="2"/>
+  <path d="M 80 75 L 200 76 C 245 78 275 95 310 130 L 470 228" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  <line x1="245" y1="75" x2="245" y2="245" stroke="#94a3b8" stroke-dasharray="5,4"/>
+  <text x="160" y="65" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">Reaction-Rate Controlled (eta ~ 1)</text>
+  <text x="395" y="145" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="600">Internal Pore Diffusion Limited</text>
+  <text x="395" y="162" text-anchor="middle" font-size="11" fill="#475569">eta ~ 1/phi (slab) or 3/phi (sphere)</text>
+  <text x="64" y="80" text-anchor="end" font-size="11" fill="#334155">1.0</text>
+  <text x="64" y="245" text-anchor="end" font-size="11" fill="#334155">0.01</text>
+  <text x="285" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Thiele Modulus (log phi)</text>
+  <text x="22" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90 22,145)">Effectiveness Factor (log eta)</text>
+</svg>

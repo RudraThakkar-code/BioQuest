@@ -16,7 +16,17 @@ public class Question {
     private List<String> options;
     private Object answer; // List<Integer> for MCQ/MSQ, Double for NAT
     private Double tolerance;
+    private List<Double> acceptedRange;
     private String explanation;
+    private String section;
+    private String syllabusTopicId;
+    private String syllabusStatus;
+    private String questionCode;
+    private Integer year;
+    private String imageUrl;
+    private Integer estimatedTimeSeconds;
+    private List<String> formulas;
+    private List<String> concepts;
     private Integer revisionPriority = 1;
     private List<String> tags;
 
@@ -54,8 +64,38 @@ public class Question {
     public Double getTolerance() { return tolerance; }
     public void setTolerance(Double tolerance) { this.tolerance = tolerance; }
 
+    public List<Double> getAcceptedRange() { return acceptedRange; }
+    public void setAcceptedRange(List<Double> acceptedRange) { this.acceptedRange = acceptedRange; }
+
     public String getExplanation() { return explanation; }
     public void setExplanation(String explanation) { this.explanation = explanation; }
+
+    public String getSection() { return section; }
+    public void setSection(String section) { this.section = section; }
+
+    public String getSyllabusTopicId() { return syllabusTopicId; }
+    public void setSyllabusTopicId(String syllabusTopicId) { this.syllabusTopicId = syllabusTopicId; }
+
+    public String getSyllabusStatus() { return syllabusStatus; }
+    public void setSyllabusStatus(String syllabusStatus) { this.syllabusStatus = syllabusStatus; }
+
+    public String getQuestionCode() { return questionCode; }
+    public void setQuestionCode(String questionCode) { this.questionCode = questionCode; }
+
+    public Integer getYear() { return year; }
+    public void setYear(Integer year) { this.year = year; }
+
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+
+    public Integer getEstimatedTimeSeconds() { return estimatedTimeSeconds; }
+    public void setEstimatedTimeSeconds(Integer estimatedTimeSeconds) { this.estimatedTimeSeconds = estimatedTimeSeconds; }
+
+    public List<String> getFormulas() { return formulas; }
+    public void setFormulas(List<String> formulas) { this.formulas = formulas; }
+
+    public List<String> getConcepts() { return concepts; }
+    public void setConcepts(List<String> concepts) { this.concepts = concepts; }
 
     public Integer getRevisionPriority() { return revisionPriority; }
     public void setRevisionPriority(Integer revisionPriority) { this.revisionPriority = revisionPriority; }

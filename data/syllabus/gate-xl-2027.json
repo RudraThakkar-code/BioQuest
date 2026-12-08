@@ -1,0 +1,107 @@
+{
+  "exam": "GATE_XL",
+  "examName": "GATE Life Sciences",
+  "syllabusVersion": "2027",
+  "organizingInstitute": "IIT Madras",
+  "officialSource": "XL_GATE2027_CombinedSyllabus.pdf",
+  "sections": [
+    {
+      "id": "XL0",
+      "code": "XL-P",
+      "name": "Chemistry (Compulsory)",
+      "sharedWithBT": ["Biochemistry", "Enzymology", "Thermodynamics"],
+      "topics": [
+        "XL0.1 Atomic Structure and Periodicity",
+        "XL0.2 Structure and Bonding",
+        "XL0.3 s, p and d Block Elements",
+        "XL0.4 Bioinorganic Chemistry",
+        "XL0.5 Chemical Equilibria",
+        "XL0.6 Electrochemistry",
+        "XL0.7 Reaction Kinetics",
+        "XL0.8 Thermodynamics",
+        "XL0.9 Structure-Reactivity Correlations and Organic Reaction Mechanisms",
+        "XL0.10 Chemistry of Biomolecules"
+      ]
+    },
+    {
+      "id": "XL1",
+      "code": "XL-Q",
+      "name": "Biochemistry",
+      "sharedWithBT": ["BT-S2-BC", "BT-S3-MO", "BT-S6-AT"],
+      "topics": [
+        "XL1.1 Structure and Function of Biomolecules",
+        "XL1.2 Enzymes and General Principles of Metabolism",
+        "XL1.3 Metabolic Pathways and Associated Disorders",
+        "XL1.4 Analytical Techniques",
+        "XL1.5 Cell Structure and Function",
+        "XL1.6 Gene Expression and Its Regulation, and DNA Repair"
+      ]
+    },
+    {
+      "id": "XL2",
+      "code": "XL-R",
+      "name": "Botany",
+      "sharedWithBT": ["BT-S5-PB", "BT-S3-GE"],
+      "topics": [
+        "XL2.1 Plant Systematics",
+        "XL2.2 Plant Anatomy",
+        "XL2.3 Plant development; Cell and Tissue Morphogenesis",
+        "XL2.4 Plant Physiology and Biochemistry",
+        "XL2.5 Genetics and Genomics",
+        "XL2.6 Plant Breeding, Genetic Modification, Genome Editing",
+        "XL2.7 Economic and Applied Botany",
+        "XL2.8 Plant Pathology",
+        "XL2.9 Ecology and Environment"
+      ]
+    },
+    {
+      "id": "XL3",
+      "code": "XL-S",
+      "name": "Microbiology",
+      "sharedWithBT": ["BT-S2-MB", "BT-S3-GE", "BT-S5-MB"],
+      "topics": [
+        "XL3.1 Historical Perspective",
+        "XL3.2 Methods in Microbiology",
+        "XL3.3 Microbial Taxonomy and Diversity",
+        "XL3.4 Prokaryotic Cells: Structure and Function",
+        "XL3.5 Microbial Growth",
+        "XL3.6 Microbial Metabolism",
+        "XL3.7 Microbial Diseases and Host Pathogen Interaction",
+        "XL3.8 Control of Micro-organisms: Chemotherapy/Antibiotics",
+        "XL3.9 Microbial Genetics",
+        "XL3.10 Microbial Ecology"
+      ]
+    },
+    {
+      "id": "XL4",
+      "code": "XL-T",
+      "name": "Zoology",
+      "sharedWithBT": ["BT-S3-GE", "BT-S3-CB", "BT-S2-IM", "BT-S5-AB"],
+      "topics": [
+        "XL4.1 Animal Diversity",
+        "XL4.2 Evolution",
+        "XL4.3 Genetics",
+        "XL4.4 Biochemistry and Molecular Biology",
+        "XL4.5 Cell Biology",
+        "XL4.6 Gene expression in Eukaryotes",
+        "XL4.7 Animal Anatomy and Physiology",
+        "XL4.8 Parasitology and Immunology",
+        "XL4.9 Development Biology",
+        "XL4.10 Ecology",
+        "XL4.11 Animal Behaviour"
+      ]
+    },
+    {
+      "id": "XL5",
+      "code": "XL-U",
+      "name": "Food Technology",
+      "sharedWithBT": ["BT-S4-UD", "BT-S2-MB"],
+      "topics": [
+        "XL5.1 Food Chemistry and Nutrition",
+        "XL5.2 Food Microbiology",
+        "XL5.3 Food Products Technology",
+        "XL5.4 Food Engineering"
+      ]
+    }
+  ]
+}

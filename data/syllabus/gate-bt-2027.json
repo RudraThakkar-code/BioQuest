@@ -1,0 +1,485 @@
+{
+  "exam": "GATE_BT",
+  "examName": "GATE Biotechnology",
+  "syllabusVersion": "2027",
+  "organizingInstitute": "IIT Madras",
+  "officialSource": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/BT_GATE2027_Syllabus.pdf",
+  "sha256": "23C95855B553D9A36DBF566FDD34E0219BD2ACA7E7C3290D2437D8ED20C1AD24",
+  "pattern": {
+    "durationMinutes": 180,
+    "totalQuestions": 65,
+    "totalMarks": 100,
+    "generalAptitudeMarks": 15,
+    "engineeringMathTargetMarks": 13,
+    "coreBiotechTargetMarks": 72
+  },
+  "sections": [
+    {
+      "id": "GA",
+      "code": "GA",
+      "name": "General Aptitude",
+      "syllabusStatus": "RETAINED",
+      "subjects": [
+        {
+          "id": "GA-VA",
+          "name": "Verbal Aptitude",
+          "chapters": [
+            {
+              "id": "GA-VA-01",
+              "name": "Grammar, Vocabulary & Comprehension",
+              "topics": [
+                { "id": "GA-VA-01-01", "name": "Basic English Grammar", "subtopics": ["Tenses", "Articles", "Adjectives", "Prepositions", "Conjunctions", "Verb-noun agreement"], "status": "RETAINED" },
+                { "id": "GA-VA-01-02", "name": "Basic Vocabulary & Verbal Analogies", "subtopics": ["Words in context", "Idioms and phrases", "Analogies"], "status": "RETAINED" },
+                { "id": "GA-VA-01-03", "name": "Reading Comprehension & Narrative Sequencing", "subtopics": ["Reading comprehension", "Narrative sequencing"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GA-QA",
+          "name": "Quantitative Aptitude",
+          "chapters": [
+            {
+              "id": "GA-QA-01",
+              "name": "Data Interpretation & Numerical Computation",
+              "topics": [
+                { "id": "GA-QA-01-01", "name": "Data Interpretation", "subtopics": ["Bar graphs", "Pie charts", "2D and 3D plots", "Maps and tables"], "status": "RETAINED" },
+                { "id": "GA-QA-01-02", "name": "Numerical Computation and Estimation", "subtopics": ["Ratios", "Percentages", "Powers and exponents", "Logarithms", "Permutations and combinations", "Series"], "status": "RETAINED" },
+                { "id": "GA-QA-01-03", "name": "Mensuration, Geometry & Elementary Probability", "subtopics": ["Mensuration", "Geometry", "Elementary statistics", "Probability"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GA-AA",
+          "name": "Analytical Aptitude",
+          "chapters": [
+            {
+              "id": "GA-AA-01",
+              "name": "Logic & Reasoning",
+              "topics": [
+                { "id": "GA-AA-01-01", "name": "Deductive & Inductive Logic", "subtopics": ["Deduction", "Induction", "Analogy", "Numerical relations and reasoning"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GA-SA",
+          "name": "Spatial Aptitude",
+          "chapters": [
+            {
+              "id": "GA-SA-01",
+              "name": "2D & 3D Transformations",
+              "topics": [
+                { "id": "GA-SA-01-01", "name": "Transformation of Shapes", "subtopics": ["Translation", "Rotation", "Scaling", "Mirroring", "Paper folding and cutting", "2D and 3D patterns"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BT-S1",
+      "code": "S1",
+      "name": "Engineering Mathematics",
+      "syllabusStatus": "EXPANDED",
+      "subjects": [
+        {
+          "id": "BT-S1-LA",
+          "name": "Linear Algebra",
+          "chapters": [
+            {
+              "id": "BT-S1-LA-01",
+              "name": "Matrices, Linear Systems & Eigenproblems",
+              "topics": [
+                { "id": "BT-S1-LA-01-01", "name": "Matrices and Determinants", "subtopics": ["Matrix operations", "Determinants", "Rank", "Inverse"], "status": "RETAINED" },
+                { "id": "BT-S1-LA-01-02", "name": "Systems of Linear Equations", "subtopics": ["Consistent/inconsistent systems", "Homogeneous systems"], "status": "RETAINED" },
+                { "id": "BT-S1-LA-01-03", "name": "Eigenvalues and Eigenvectors", "subtopics": ["Characteristic polynomial", "Eigenvalues", "Eigenvectors"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S1-CA",
+          "name": "Calculus",
+          "chapters": [
+            {
+              "id": "BT-S1-CA-01",
+              "name": "Multivariable & Vector Calculus",
+              "topics": [
+                { "id": "BT-S1-CA-01-01", "name": "Multivariable Calculus (Limits, Continuity, Differentiability)", "subtopics": ["Limits", "Continuity", "Differentiability"], "status": "EXPANDED" },
+                { "id": "BT-S1-CA-01-02", "name": "Partial Derivatives, Maxima and Minima", "subtopics": ["Partial derivatives", "Extrema"], "status": "RETAINED" },
+                { "id": "BT-S1-CA-01-03", "name": "Sequences, Series & Convergence Tests", "subtopics": ["Sequences", "Infinite series", "Tests for convergence"], "status": "RETAINED" },
+                { "id": "BT-S1-CA-01-04", "name": "Vector Calculus: Gradient, Divergence and Curl", "subtopics": ["Gradient", "Divergence", "Curl", "Fluid mechanics & transport applications"], "status": "NEWLY_ADDED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S1-DE",
+          "name": "Differential Equations",
+          "chapters": [
+            {
+              "id": "BT-S1-DE-01",
+              "name": "ODEs & Laplace Transforms",
+              "topics": [
+                { "id": "BT-S1-DE-01-01", "name": "First Order ODEs", "subtopics": ["Linear first order ODEs", "Nonlinear first order ODEs"], "status": "RETAINED" },
+                { "id": "BT-S1-DE-01-02", "name": "Higher Order ODEs & Cauchy-Euler Equations", "subtopics": ["Constant coefficient ODEs", "Cauchy and Euler equations"], "status": "RETAINED" },
+                { "id": "BT-S1-DE-01-03", "name": "Laplace Transforms", "subtopics": ["Laplace transforms", "Inverse Laplace transforms"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S1-PS",
+          "name": "Probability and Statistics",
+          "chapters": [
+            {
+              "id": "BT-S1-PS-01",
+              "name": "Distributions, Regression & Bayesian Statistics",
+              "topics": [
+                { "id": "BT-S1-PS-01-01", "name": "Descriptive Statistics", "subtopics": ["Mean", "Median", "Mode", "Standard deviation"], "status": "RETAINED" },
+                { "id": "BT-S1-PS-01-02", "name": "Random Variables & Probability Distributions", "subtopics": ["Random variables", "Poisson", "Normal", "Binomial"], "status": "RETAINED" },
+                { "id": "BT-S1-PS-01-03", "name": "Correlation and Regression Analysis", "subtopics": ["Correlation", "Linear regression"], "status": "RETAINED" },
+                { "id": "BT-S1-PS-01-04", "name": "Bayesian Statistics", "subtopics": ["Bayes theorem", "Prior and posterior distributions", "Bayesian inference"], "status": "NEWLY_ADDED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S1-NM",
+          "name": "Numerical Methods",
+          "chapters": [
+            {
+              "id": "BT-S1-NM-01",
+              "name": "Roots, Quadrature & ODE Solvers",
+              "topics": [
+                { "id": "BT-S1-NM-01-01", "name": "Linear and Nonlinear Algebraic Equations", "subtopics": ["Newton-Raphson", "Secant/Bisection", "Gaussian elimination"], "status": "RETAINED" },
+                { "id": "BT-S1-NM-01-02", "name": "Numerical Integration", "subtopics": ["Trapezoidal rule", "Simpson's rule"], "status": "RETAINED" },
+                { "id": "BT-S1-NM-01-03", "name": "Single-Step Methods for ODEs", "subtopics": ["Euler method", "Runge-Kutta methods"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BT-S2",
+      "code": "S2",
+      "name": "General Biology",
+      "syllabusStatus": "EXPANDED",
+      "subjects": [
+        {
+          "id": "BT-S2-BC",
+          "name": "Biochemistry",
+          "chapters": [
+            {
+              "id": "BT-S2-BC-01",
+              "name": "Biomolecules & Biological Membranes",
+              "topics": [
+                { "id": "BT-S2-BC-01-01", "name": "Biomolecules Structure and Function", "subtopics": ["Carbohydrates", "Lipids", "Proteins", "Nucleic acids"], "status": "RETAINED" },
+                { "id": "BT-S2-BC-01-02", "name": "Biological Membranes & Transport", "subtopics": ["Membrane structure", "Channels and pumps", "Molecular motors", "Action potential", "Transport processes"], "status": "RETAINED" }
+              ]
+            },
+            {
+              "id": "BT-S2-BC-02",
+              "name": "Metabolism & Bioenergetics",
+              "topics": [
+                { "id": "BT-S2-BC-02-01", "name": "Regulation of Metabolism", "subtopics": ["Carbohydrates", "Lipids", "Amino acids", "Nucleic acids"], "status": "RETAINED" },
+                { "id": "BT-S2-BC-02-02", "name": "Central Metabolic Pathways", "subtopics": ["Glycolysis", "Citric acid cycle", "Fatty acid oxidation"], "status": "EXPANDED" },
+                { "id": "BT-S2-BC-02-03", "name": "Photosynthesis, Respiration and ETC", "subtopics": ["Light reactions", "Calvin cycle", "Oxidative phosphorylation"], "status": "RETAINED" }
+              ]
+            },
+            {
+              "id": "BT-S2-BC-03",
+              "name": "Enzymology",
+              "topics": [
+                { "id": "BT-S2-BC-03-01", "name": "Enzyme Classification, Catalysis & Regulation", "subtopics": ["EC classes", "Catalytic strategies", "Allosteric regulation"], "status": "RETAINED" },
+                { "id": "BT-S2-BC-03-02", "name": "Enzyme Kinetics & Inhibition", "subtopics": ["Michaelis-Menten equation", "Competitive", "Non-competitive", "Uncompetitive inhibition"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S2-MB",
+          "name": "Microbiology",
+          "chapters": [
+            {
+              "id": "BT-S2-MB-01",
+              "name": "History, Structure & Diversity",
+              "topics": [
+                { "id": "BT-S2-MB-01-01", "name": "History of Microbiology & Bacterial Diversity", "subtopics": ["History of microbiology", "Bacterial classification and diversity"], "status": "NEWLY_ADDED" },
+                { "id": "BT-S2-MB-01-02", "name": "Bacterial Cell Wall, Gram+/- & Archaea", "subtopics": ["Peptidoglycan", "Gram-positive vs Gram-negative", "Archaea"], "status": "NEWLY_ADDED" },
+                { "id": "BT-S2-MB-01-03", "name": "Viruses - Structure and Classification", "subtopics": ["Viral morphology", "Baltimore classification", "Bacteriophages"], "status": "RETAINED" }
+              ]
+            },
+            {
+              "id": "BT-S2-MB-02",
+              "name": "Microbial Physiology, Genetics & Pathogenesis",
+              "topics": [
+                { "id": "BT-S2-MB-02-01", "name": "Methods in Microbiology, Growth & Nutrition", "subtopics": ["Pure culture", "Growth curve", "Nutritional types"], "status": "RETAINED" },
+                { "id": "BT-S2-MB-02-02", "name": "Bacterial Operons (Lac, Trp, Ara) & Nitrogen Fixation", "subtopics": ["Lac operon", "Trp operon", "Ara operon", "Nitrogen fixation"], "status": "EXPANDED" },
+                { "id": "BT-S2-MB-02-03", "name": "Two-Component Systems (TCS) & Bacterial Communication", "subtopics": ["Histidine kinase-response regulator TCS", "Quorum sensing"], "status": "NEWLY_ADDED" },
+                { "id": "BT-S2-MB-02-04", "name": "Microbial Diseases, Host-Pathogen & AMR", "subtopics": ["Host-pathogen interactions", "Antibiotics", "Antimicrobial resistance"], "status": "RETAINED" },
+                { "id": "BT-S2-MB-02-05", "name": "Microbial Ecology (2026 Legacy)", "subtopics": ["Marine/freshwater/terrestrial microbes", "Microbial interactions"], "status": "REMOVED_ARCHIVED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S2-IM",
+          "name": "Immunology",
+          "chapters": [
+            {
+              "id": "BT-S2-IM-01",
+              "name": "Immune Organs, Innate Immunity & Effectors",
+              "topics": [
+                { "id": "BT-S2-IM-01-01", "name": "Lymphoid Organs, Innate Immunity & Inflammation", "subtopics": ["Primary & secondary lymphoid organs", "Innate immunity", "Inflammation"], "status": "EXPANDED" },
+                { "id": "BT-S2-IM-01-02", "name": "Cytokines, Chemokines & Complement System", "subtopics": ["Cytokines", "Chemokines", "Complement pathways"], "status": "EXPANDED" },
+                { "id": "BT-S2-IM-01-03", "name": "Effector & Memory Responses, Antibody Diversity", "subtopics": ["Cellular & humoral immunity", "V(D)J recombination", "Polyclonal & monoclonal antibodies", "T & B cell development", "Memory responses"], "status": "EXPANDED" },
+                { "id": "BT-S2-IM-01-04", "name": "MHC, Antigen Processing & Immune Regulation", "subtopics": ["MHC I & II", "Antigen processing & presentation", "Immune tolerance", "Regulation"], "status": "RETAINED" },
+                { "id": "BT-S2-IM-01-05", "name": "Immunopathology & Immunization", "subtopics": ["Hypersensitivity", "Autoimmunity", "Immunodeficiency", "Graft vs Host disease", "Vaccines"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BT-S3",
+      "code": "S3",
+      "name": "Genetics, Cellular and Molecular Biology",
+      "syllabusStatus": "EXPANDED",
+      "subjects": [
+        {
+          "id": "BT-S3-GE",
+          "name": "Genetics and Evolutionary Biology",
+          "chapters": [
+            {
+              "id": "BT-S3-GE-01",
+              "name": "Classical, Microbial & Population Genetics",
+              "topics": [
+                { "id": "BT-S3-GE-01-01", "name": "Mendelian Inheritance, Interaction & Mapping", "subtopics": ["Mendelian laws", "Gene interaction", "Complementation", "Linkage", "Recombination", "Chromosome mapping", "Extra-chromosomal inheritance"], "status": "RETAINED" },
+                { "id": "BT-S3-GE-01-02", "name": "Microbial Genetics & Bacterial Gene Mapping", "subtopics": ["Transformation", "Transduction", "Conjugation", "Bacterial gene mapping", "HGT", "Transposable elements"], "status": "NEWLY_ADDED" },
+                { "id": "BT-S3-GE-01-03", "name": "Chromosomal Variation, Sex Determination & Disorders", "subtopics": ["Chromosomal aberrations", "Sex determination", "Genetic disorders"], "status": "RETAINED" },
+                { "id": "BT-S3-GE-01-04", "name": "Population Genetics, Epigenetics & Evolution", "subtopics": ["Hardy-Weinberg", "Epigenetics", "Selection", "Adaptive and neutral evolution", "Genetic drift", "Speciation"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S3-CB",
+          "name": "Cell Biology",
+          "chapters": [
+            {
+              "id": "BT-S3-CB-01",
+              "name": "Cell Structure, Signalling & Trafficking",
+              "topics": [
+                { "id": "BT-S3-CB-01-01", "name": "Eukaryotic Cell Structure & Cell Cycle", "subtopics": ["Eukaryotic cell structure", "Cell cycle checkpoints", "Cell growth control"], "status": "RETAINED" },
+                { "id": "BT-S3-CB-01-02", "name": "Cell Signalling & Non-Cell Autonomous Signalling", "subtopics": ["Cell-cell communication", "Signal transduction", "Non-cell autonomous cell signalling"], "status": "NEWLY_ADDED" },
+                { "id": "BT-S3-CB-01-03", "name": "PTMs, Protein Trafficking, Autophagy & ECM", "subtopics": ["Post-translational modifications", "Protein trafficking", "Cell death and autophagy", "Extra-cellular matrix"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S3-MO",
+          "name": "Molecular Biology",
+          "chapters": [
+            {
+              "id": "BT-S3-MO-01",
+              "name": "Gene Structure, Central Dogma & RNA Regulation",
+              "topics": [
+                { "id": "BT-S3-MO-01-01", "name": "Gene Structure, Mutations & Mutagenesis", "subtopics": ["Chromosomes", "Mutations and mutagenesis"], "status": "RETAINED" },
+                { "id": "BT-S3-MO-01-02", "name": "Replication, Transcription, Splicing & Translation", "subtopics": ["Replication", "Transcription", "Splicing", "Translation", "Gene regulation"], "status": "RETAINED" },
+                { "id": "BT-S3-MO-01-03", "name": "Non-coding RNA, RNAi & DNA Repair", "subtopics": ["Non-coding and micro RNA", "RNA interference", "DNA damage and repair"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BT-S4",
+      "code": "S4",
+      "name": "Fundamentals of Biological Engineering",
+      "syllabusStatus": "REORGANIZED",
+      "subjects": [
+        {
+          "id": "BT-S4-BE",
+          "name": "Bioreaction Engineering",
+          "chapters": [
+            {
+              "id": "BT-S4-BE-01",
+              "name": "Kinetics, Reactors & Immobilized Enzymes",
+              "topics": [
+                { "id": "BT-S4-BE-01-01", "name": "Rate Laws & Enzyme Inhibition Kinetics", "subtopics": ["Zero and first order kinetics", "Michaelis-Menten kinetics", "Competitive, non-competitive, uncompetitive inhibition"], "status": "EXPANDED" },
+                { "id": "BT-S4-BE-01-02", "name": "Ideal Reactors & Immobilization Diffusion", "subtopics": ["Batch", "Mixed-flow (CSTR)", "Plug-flow (PFR)", "Enzyme immobilization", "Thiele modulus", "Effectiveness factor", "Damkohler number"], "status": "RETAINED" },
+                { "id": "BT-S4-BE-01-03", "name": "Microbial Growth, Product Kinetics & Reactor Modes", "subtopics": ["Cell growth & substrate utilization", "Product formation", "Structured/unstructured models", "Batch, fed-batch, continuous", "Scale-up & industrial case studies"], "status": "EXPANDED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S4-UD",
+          "name": "Upstream and Downstream Processing",
+          "chapters": [
+            {
+              "id": "BT-S4-UD-01",
+              "name": "Upstream & Unit Operations",
+              "topics": [
+                { "id": "BT-S4-UD-01-01", "name": "Media Formulation & Sterilization", "subtopics": ["Media optimization", "Sterilization of air and media"], "status": "RETAINED" },
+                { "id": "BT-S4-UD-01-02", "name": "Mechanical & Membrane Separations", "subtopics": ["Membrane filtration", "Ultrafiltration", "High-speed & ultracentrifugation", "Cell disruption"], "status": "RETAINED" },
+                { "id": "BT-S4-UD-01-03", "name": "Chromatography, Extraction, Adsorption & Drying", "subtopics": ["Ion exchange", "Gel filtration", "HIC", "Affinity", "GC/HPLC/FPLC", "Extraction", "Adsorption", "Drying"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S4-PC",
+          "name": "Process Instrumentation and Control",
+          "chapters": [
+            {
+              "id": "BT-S4-PC-01",
+              "name": "Process Dynamics & Controllers",
+              "topics": [
+                { "id": "BT-S4-PC-01-01", "name": "Measurement Devices, Valves & System Dynamics", "subtopics": ["Sensors", "Valves", "First order systems", "Second order systems"], "status": "RETAINED" },
+                { "id": "BT-S4-PC-01-02", "name": "Feedback, Feed-forward & PID Control", "subtopics": ["Feedback & feed-forward", "P/I/D controllers", "Controller tuning"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S4-LEG",
+          "name": "Legacy 2026 Biological Engineering Topics (Archived)",
+          "chapters": [
+            {
+              "id": "BT-S4-LEG-01",
+              "name": "Balances, Classical Thermodynamics & Transport Processes",
+              "topics": [
+                { "id": "BT-S4-LEG-01-01", "name": "Material & Energy Balances, Degree of Reduction", "subtopics": ["Reactive/non-reactive balances", "Recycle/bypass/purge", "Degree of reduction", "Electron balance"], "status": "REMOVED_ARCHIVED" },
+                { "id": "BT-S4-LEG-01-02", "name": "Classical Thermodynamics & Phase/Reaction Equilibria", "subtopics": ["Thermodynamic laws", "Raoult's law", "Reaction equilibria"], "status": "REMOVED_ARCHIVED" },
+                { "id": "BT-S4-LEG-01-03", "name": "Transport Processes (Fluid Flow, kLa, Heat Transfer)", "subtopics": ["Newtonian/non-Newtonian", "Reynolds number", "kLa", "LMTD", "Heat exchangers"], "status": "REMOVED_ARCHIVED" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BT-S5",
+      "code": "S5",
+      "name": "Plant, Animal and Microbial Biotechnology",
+      "syllabusStatus": "EXPANDED",
+      "subjects": [
+        {
+          "id": "BT-S5-PB",
+          "name": "Plant Biotechnology",
+          "chapters": [
+            {
+              "id": "BT-S5-PB-01",
+              "name": "Tissue Culture, Organogenesis & Transgenics",
+              "topics": [
+                { "id": "BT-S5-PB-01-01", "name": "Totipotency, Cell Fate Transition & Organogenesis", "subtopics": ["Totipotency", "Cell fate transition", "Direct & indirect organogenesis", "PGRs & elicitors"], "status": "NEWLY_ADDED" },
+                { "id": "BT-S5-PB-01-02", "name": "Suspension Culture, Secondary Metabolites & Somaclonal", "subtopics": ["Hairy root", "Artificial seeds", "Somaclonal variation", "Protoplast fusion", "Somatic hybrid & cybrid"], "status": "RETAINED" },
+                { "id": "BT-S5-PB-01-03", "name": "Transgenic Plants & Plastid Transformation", "subtopics": ["Direct/indirect gene transfer", "Selection markers & reporters", "Plastid transformation"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S5-AB",
+          "name": "Animal Biotechnology",
+          "chapters": [
+            {
+              "id": "BT-S5-AB-01",
+              "name": "Cell Culture, Hybridoma, Stem Cells & Transgenics",
+              "topics": [
+                { "id": "BT-S5-AB-01-01", "name": "Animal Cell Culture & Preservation", "subtopics": ["Media & growth conditions", "Cryopreservation", "Anchorage/non-anchorage", "Micro/macro carriers"], "status": "RETAINED" },
+                { "id": "BT-S5-AB-01-02", "name": "Hybridoma, Stem Cells, Cloning & Transgenics", "subtopics": ["Hybridoma technology", "Stem cells", "Animal cloning", "Transgenic, knock-out & knock-in animals"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S5-MB",
+          "name": "Microbial Biotechnology",
+          "chapters": [
+            {
+              "id": "BT-S5-MB-01",
+              "name": "Industrial Metabolites & Screening",
+              "topics": [
+                { "id": "BT-S5-MB-01-01", "name": "Biofuels, Bioplastics, Enzymes, Antibiotics & Recombinant Scale-up", "subtopics": ["Primary & secondary metabolites", "Recombinant proteins", "Clinical/food/industrial microbiology", "Screening strategies"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BT-S6",
+      "code": "S6",
+      "name": "Recombinant DNA Technology and Other Tools in Biotechnology",
+      "syllabusStatus": "EXPANDED",
+      "subjects": [
+        {
+          "id": "BT-S6-RD",
+          "name": "Recombinant DNA Technology",
+          "chapters": [
+            {
+              "id": "BT-S6-RD-01",
+              "name": "Enzymes, Vectors, Libraries & Cloning",
+              "topics": [
+                { "id": "BT-S6-RD-01-01", "name": "Restriction Enzymes, Vectors & Libraries", "subtopics": ["Restriction/modification", "Plasmids/phages/cosmids/Ti/BAC/YAC", "Expression vectors", "cDNA & genomic libraries"], "status": "RETAINED" },
+                { "id": "BT-S6-RD-01-02", "name": "Gene Isolation, Transposons & Recombination-Based Cloning", "subtopics": ["Recombinant protein expression", "Transposons & gene targeting", "Recombination-based gene cloning"], "status": "NEWLY_ADDED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S6-MT",
+          "name": "Molecular Tools",
+          "chapters": [
+            {
+              "id": "BT-S6-MT-01",
+              "name": "PCR, Sequencing, CRISPR & Interaction Tools",
+              "topics": [
+                { "id": "BT-S6-MT-01-01", "name": "PCR, Blotting, ISH, Markers & SDM", "subtopics": ["PCR", "Southern/Northern", "ISH", "DNA fingerprinting/RAPD/RFLP", "Site-directed mutagenesis"], "status": "RETAINED" },
+                { "id": "BT-S6-MT-01-02", "name": "Sanger & Next-Generation Sequencing, CRISPR-Cas & Biosensors", "subtopics": ["Sanger sequencing", "Next generation sequencing", "CRISPR-Cas", "Biosensors"], "status": "EXPANDED" },
+                { "id": "BT-S6-MT-01-03", "name": "Interaction & Omics Approaches", "subtopics": ["DNA-protein & protein-protein interaction tools", "Genomics & proteomics-based approaches"], "status": "NEWLY_ADDED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S6-AT",
+          "name": "Analytical Tools",
+          "chapters": [
+            {
+              "id": "BT-S6-AT-01",
+              "name": "Microscopy, Spectroscopy & Cytometry",
+              "topics": [
+                { "id": "BT-S6-AT-01-01", "name": "Microscopy & Spectroscopy", "subtopics": ["Light/electron/fluorescence/confocal", "UV/Vis/fluorescence/CD/IR/FT-IR/MS/NMR"], "status": "RETAINED" },
+                { "id": "BT-S6-AT-01-02", "name": "Electrophoresis, Microarrays, Immunoassays & Flow Cytometry", "subtopics": ["Electrophoresis", "Microarrays", "ELISA/RIA/IHC/Immunoblotting", "Flow cytometry", "Whole genome & ChIP sequencing"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "BT-S6-CT",
+          "name": "Computational Tools",
+          "chapters": [
+            {
+              "id": "BT-S6-CT-01",
+              "name": "Bioinformatics, Omics & Systems Biology",
+              "topics": [
+                { "id": "BT-S6-CT-01-01", "name": "Databases, Sequence Alignment & Phylogeny", "subtopics": ["FASTA/PDB", "Scoring matrices", "BLAST/MSA", "Phylogeny"], "status": "RETAINED" },
+                { "id": "BT-S6-CT-01-02", "name": "Gene Prediction, Structure Prediction & Omics", "subtopics": ["Genomics/proteomics/metabolomics", "Gene prediction", "Functional annotation", "2D/3D structure prediction", "Metagenomics", "Metabolic engineering & systems biology"], "status": "RETAINED" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
